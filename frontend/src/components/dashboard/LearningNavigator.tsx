@@ -48,7 +48,7 @@ const LearningNavigator: React.FC = () => {
   };
 
   return (
-    <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 h-fit sticky top-32 animate-fade-in-left">
+    <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 animate-fade-in-left">
       <div className="p-6 border-b border-gray-200/50">
         <div className="flex items-center space-x-3 mb-3">
           <div className="p-2 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-lg">
@@ -61,7 +61,7 @@ const LearningNavigator: React.FC = () => {
         <p className="text-gray-600 text-sm">Navigate through your personalized curriculum</p>
       </div>
 
-      <div className="p-4 space-y-3 max-h-[70vh] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
+      <div className="p-4 space-y-3 max-h-[90vh] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400">
         {learningPlan.chapters.map((chapter, chapterIndex) => {
           const isExpanded = expandedChapters.includes(chapter.id);
           const progressPercentage = (chapter.completedModules / chapter.totalModules) * 100;

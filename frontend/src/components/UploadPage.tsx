@@ -98,6 +98,15 @@ const UploadPage: React.FC = () => {
       );
 
       console.log('Received learning plan:', learningPlan);
+      console.log('Threshold Score:', learningPlan?.thresholdScore);
+      console.log('All score fields:', {
+        thresholdScore: learningPlan?.thresholdScore,
+        skillScore: learningPlan?.skillScore,
+        experienceScore: learningPlan?.experienceScore,
+        responsibilityScore: learningPlan?.responsibilityScore,
+        domainScore: learningPlan?.domainScore,
+        softSkillScore: learningPlan?.softSkillScore
+      });
       
       // Validate the learning plan structure
       if (!learningPlan || !Array.isArray(learningPlan.chapters)) {

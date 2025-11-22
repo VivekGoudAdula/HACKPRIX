@@ -2,21 +2,31 @@ import React, { createContext, useContext, useState, ReactNode, useEffect } from
 import { LearningPlan, Module, ExperienceLevel } from '../types';
 import { api } from '../services/api';
 
+interface User {
+  email: string;
+  name: string;
+}
+
 interface AppContextType {
-  currentStep: 'upload' | 'dashboard';
+  currentStep: 'login' | 'signup' | 'upload' | 'dashboard';
   learningPlan: LearningPlan | null;
   selectedModule: Module | null;
   experienceLevel: ExperienceLevel;
   interviewDate: Date | null;
   isLoading: boolean;
   error: string | null;
-  setCurrentStep: (step: 'upload' | 'dashboard') => void;
+  user: User | null;
+  isAuthenticated: boolean;
+  authChecked: boolean;
+  setCurrentStep: (step: 'login' | 'signup' | 'upload' | 'dashboard') => void;
   setLearningPlan: (plan: LearningPlan) => void;
   setSelectedModule: (module: Module | null) => void;
   setExperienceLevel: (level: ExperienceLevel) => void;
   setInterviewDate: (date: Date | null) => void;
   setError: (error: string | null) => void;
   setIsLoading: (loading: boolean) => void;
+  setUser: (user: User | null) => void;
+  logout: () => void;
   markModuleComplete: (chapterId: string, moduleId: string) => void;
 }
 
@@ -36,13 +46,50 @@ interface AppProviderProps {
 
 export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   // State declarations
-  const [currentStep, setCurrentStepState] = useState<'upload' | 'dashboard'>('upload');
+  const [currentStep, setCurrentStepState] = useState<'login' | 'signup' | 'upload' | 'dashboard'>('login');
   const [learningPlan, setLearningPlanState] = useState<LearningPlan | null>(null);
   const [selectedModule, setSelectedModuleState] = useState<Module | null>(null);
   const [experienceLevel, setExperienceLevelState] = useState<ExperienceLevel>('beginner');
   const [interviewDate, setInterviewDateState] = useState<Date | null>(null);
   const [isLoading, setIsLoadingState] = useState<boolean>(false);
   const [error, setErrorState] = useState<string | null>(null);
+  const [user, setUserState] = useState<User | null>(null);
+  const [authChecked, setAuthChecked] = useState<boolean>(false); // Track if auth check is done
+  
+  // Check authentication on mount - always start with login page
+  useEffect(() => {
+    const checkAuth = async () => {
+      // ALWAYS start on login page - this is the first page users see
+      setCurrentStepState('login');
+      
+      if (api.isAuthenticated()) {
+        try {
+          const userData = await api.getCurrentUser();
+          // User is authenticated - set user state
+          // But KEEP them on login page - they must login/signup to proceed
+          setUserState(userData);
+          // Stay on login page - after they login/signup, they'll be redirected
+          setCurrentStepState('login');
+        } catch (error) {
+          // Token is invalid, clear it
+          console.error('Token validation failed:', error);
+          await api.logout();
+          setUserState(null);
+          setCurrentStepState('login');
+        }
+      } else {
+        // No token, stay on login page
+        setUserState(null);
+        setCurrentStepState('login');
+      }
+      
+      // Mark auth check as complete
+      setAuthChecked(true);
+    };
+    
+    // Run auth check immediately
+    checkAuth();
+  }, []);
   
   // Wrapper functions to ensure proper state updates
   const setError = (error: string | null) => {
@@ -75,9 +122,62 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     setInterviewDateState(date);
   };
   
-  const setCurrentStep = (step: 'upload' | 'dashboard') => {
-    console.log('Setting current step:', step);
+  const setCurrentStep = (step: 'login' | 'signup' | 'upload' | 'dashboard') => {
+    console.log('Setting current step:', step, 'User:', user, 'AuthChecked:', authChecked);
+    
+    // Don't enforce route protection until auth check is complete
+    if (!authChecked) {
+      console.log('Auth check not complete, allowing step change');
+      setCurrentStepState(step);
+      return;
+    }
+    
+    // Allow navigation to login/signup pages always (users can logout and login again)
+    // Only protect upload/dashboard pages
+    
+    // Protect routes: if not authenticated, can't go to upload/dashboard
+    if (!user && (step === 'upload' || step === 'dashboard')) {
+      console.warn('Unauthenticated user cannot access protected pages, redirecting to login');
+      setCurrentStepState('login');
+      return;
+    }
+    
+    // Allow all other navigation
     setCurrentStepState(step);
+  };
+  
+  const setUser = (userData: User | null) => {
+    console.log('Setting user:', userData);
+    setUserState(userData);
+    
+    // After successful login/signup, automatically redirect to upload page
+    if (userData) {
+      // Always redirect to upload after successful login/signup
+      console.log('User logged in successfully, redirecting to upload page');
+      setCurrentStepState('upload');
+    } else {
+      // If user is cleared (logout), ensure we're on login page
+      console.log('User logged out, redirecting to login page');
+      setCurrentStepState('login');
+    }
+  };
+  
+  // Effect to protect routes when user/auth state changes
+  useEffect(() => {
+    // If user logs out while on protected pages, redirect to login
+    if (!user && (currentStep === 'upload' || currentStep === 'dashboard')) {
+      console.log('User is not authenticated but on protected page, redirecting to login');
+      setCurrentStepState('login');
+    }
+    // Note: Redirect after login/signup is handled by setUser function
+  }, [user]);
+  
+  const logout = async () => {
+    await api.logout();
+    setUserState(null);
+    setCurrentStepState('login');
+    setLearningPlanState(null);
+    setSelectedModuleState(null);
   };
 
   // Load learning plan when experience level changes
@@ -168,14 +268,18 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   };
 
   // Add loading and error states to the context value
-  const contextValue = {
-    currentStep,
+  // Ensure all values are defined to prevent undefined context issues
+  const contextValue: AppContextType = {
+    currentStep: currentStep || 'login',
     learningPlan,
     selectedModule,
     experienceLevel,
     interviewDate,
     isLoading,
     error,
+    user,
+    isAuthenticated: !!user,
+    authChecked,
     setError,
     setIsLoading,
     setCurrentStep,
@@ -183,9 +287,12 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     setSelectedModule,
     setExperienceLevel,
     setInterviewDate,
+    setUser,
+    logout,
     markModuleComplete,
   };
 
+  // Always provide the context value - never undefined
   return (
     <AppContext.Provider value={contextValue}>
       {children}
