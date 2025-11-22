@@ -1,0 +1,1 @@
+// No mock resources exported. Use backend AI-generated resources only.
