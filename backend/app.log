@@ -40672,3 +40672,2813 @@ Certifications in AI / ML,Deep Learning,or Generative AI (preferred). Technical 
   ]
 }
 2025-11-22 22:50:18,166 - main - INFO - Graded exam exam-7912a160: 46%
+2025-11-23 07:48:17,026 - main - INFO - Successfully initialized Gemini model
+2025-11-23 07:48:17,541 - main - INFO - User logged in: vishnumaxpolla32@gmail.com
+2025-11-23 07:48:20,595 - main - INFO - User logged in: vishnumaxpolla32@gmail.com
+2025-11-23 07:48:36,791 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 07:48:36,792 - python_multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-11-23 07:48:36,793 - python_multipart.multipart - DEBUG - Calling on_header_value with data[63:126]
+2025-11-23 07:48:36,793 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 07:48:36,793 - python_multipart.multipart - DEBUG - Calling on_header_field with data[128:140]
+2025-11-23 07:48:36,794 - python_multipart.multipart - DEBUG - Calling on_header_value with data[142:157]
+2025-11-23 07:48:36,794 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 07:48:36,794 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 07:48:36,795 - python_multipart.multipart - DEBUG - Calling on_part_data with data[161:147456]
+2025-11-23 07:48:36,796 - python_multipart.multipart - DEBUG - Calling on_part_data with data[0:81816]
+2025-11-23 07:48:36,796 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 07:48:36,797 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 07:48:36,797 - python_multipart.multipart - DEBUG - Calling on_header_field with data[81860:81879]
+2025-11-23 07:48:36,797 - python_multipart.multipart - DEBUG - Calling on_header_value with data[81881:81914]
+2025-11-23 07:48:36,797 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 07:48:36,797 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 07:48:36,798 - python_multipart.multipart - DEBUG - Calling on_part_data with data[81918:85001]
+2025-11-23 07:48:36,798 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 07:48:36,798 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 07:48:36,798 - python_multipart.multipart - DEBUG - Calling on_header_field with data[85045:85064]
+2025-11-23 07:48:36,798 - python_multipart.multipart - DEBUG - Calling on_header_value with data[85066:85100]
+2025-11-23 07:48:36,799 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 07:48:36,800 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 07:48:36,800 - python_multipart.multipart - DEBUG - Calling on_part_data with data[85104:85112]
+2025-11-23 07:48:36,801 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 07:48:36,801 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 07:48:36,801 - python_multipart.multipart - DEBUG - Calling on_header_field with data[85156:85175]
+2025-11-23 07:48:36,801 - python_multipart.multipart - DEBUG - Calling on_header_value with data[85177:85209]
+2025-11-23 07:48:36,801 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 07:48:36,802 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 07:48:36,802 - python_multipart.multipart - DEBUG - Calling on_part_data with data[85213:85223]
+2025-11-23 07:48:36,802 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 07:48:36,802 - python_multipart.multipart - DEBUG - Calling on_end with no data
+2025-11-23 07:48:36,805 - main - INFO - Received upload request for file: Vivek_Goud_Adula_Profile.pdf
+2025-11-23 07:48:36,806 - main - INFO - Extracting text from uploaded file...
+2025-11-23 07:48:37,027 - main - INFO - Calculating threshold score...
+2025-11-23 07:48:37,028 - main - INFO - Calculating threshold score...
+2025-11-23 07:48:37,028 - main - DEBUG - Sending request to Gemini for threshold score calculation...
+2025-11-23 07:48:39,308 - main - INFO - Raw Gemini threshold score response: ```json
+{
+    "skillScore": 75,
+    "experienceScore": 80,
+    "responsibilityScore": 70,
+    "domainScore": 65,
+    "softSkillScore": 85
+}
+```...
+2025-11-23 07:48:39,309 - main - DEBUG - Cleaned AI response for JSON parsing: {
+    "skillScore": 75,
+    "experienceScore": 80,
+    "responsibilityScore": 70,
+    "domainScore": 65,
+    "softSkillScore": 85
+}
+2025-11-23 07:48:39,310 - main - INFO - Parsed scores data: {'skillScore': 75, 'experienceScore': 80, 'responsibilityScore': 70, 'domainScore': 65, 'softSkillScore': 85}
+2025-11-23 07:48:39,310 - main - INFO - Calculated threshold score: 74.75
+2025-11-23 07:48:39,310 - main - DEBUG - Individual scores: {'skillScore': 75.0, 'experienceScore': 80.0, 'responsibilityScore': 70.0, 'domainScore': 65.0, 'softSkillScore': 85.0, 'thresholdScore': 74.75}
+2025-11-23 07:48:39,310 - main - INFO - Threshold scores calculated: {'skillScore': 75.0, 'experienceScore': 80.0, 'responsibilityScore': 70.0, 'domainScore': 65.0, 'softSkillScore': 85.0, 'thresholdScore': 74.75}
+2025-11-23 07:48:39,311 - main - INFO - Generating learning path...
+2025-11-23 07:48:39,311 - main - INFO - Starting learning path generation...
+2025-11-23 07:48:39,311 - main - DEBUG - Resume text (first 500 chars): VIVEK GOUD ADULA  
+Hyderabad  • adulavivekgoud @gmail .com • +91-9381118626  • LinkedIn  • GitHub  
+PROFESSIONAL  SUMMARY  
+A passionate and hardworking coding enthusiast with a strong commitment to learning and problem -solving. My strengths 
+in logical thinking, adaptability, and teamwork enable me to excel in collaborative environments. Highly disciplined and 
+detail -oriented, I quickly grasp new technologies and concepts, making me a valuable contributor in any coding 
+environment . With a ...
+2025-11-23 07:48:39,312 - main - DEBUG - Job Description (first 500 chars): Artificial Intelligence/AI Developer
+Dimakh Consultants
+2.421 Reviews
+Company Logo
+2 - 5 years
+Not Disclosed
+Pune
+Send me jobs like this
+Posted: 3+ weeks ago
+Openings: 1
+Applicants: 100+
+Save
+Apply on company site
+Company Logo
+Artificial Intelligence/AI Developer
+Dimakh Consultants
+2.421 Reviews
+Send me jobs like thisApply on company site
+Job highlights
+Certifications in AI / ML,Deep Learning,or Generative AI (preferred). Technical Skills: . Strong programming skills in Python...
+2025-11-23 07:48:39,312 - main - DEBUG - Days until interview: 7
+2025-11-23 07:48:39,312 - main - INFO - Sending request to Gemini API...
+2025-11-23 07:49:02,210 - main - INFO - Received response from Gemini API in 22.90 seconds
+2025-11-23 07:49:02,211 - main - DEBUG - Raw AI response (first 1000 chars): ```json
+{
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Generative AI Fundamentals and LLMs",
+      "modules": [
+        {
+          "id": "module-1.1",
+          "title": "Large Language Models (LLMs) and APIs",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module covers the core concepts of Large Language Models (LLMs), their architecture, and how to interact with them using APIs from providers like OpenAI and Hugging Face. You'll learn about different LLM architectures (Transformer-based), prompt engineering, and tokenization.",
+            "keyConcepts": [
+              {
+                "title": "Transformer Architecture",
+                "explanation": "The Transformer architecture is the foundation of most modern LLMs. It relies on self-attention mechanisms to weigh the importance of different parts of the input sequence when processing it. This allows th...
+2025-11-23 07:49:02,211 - main - DEBUG - Raw AI response length: 19740
+2025-11-23 07:49:02,213 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Generative AI Fundamentals and LLMs",
+      "modules": [
+        {
+          "id": "module-1.1",
+          "title": "Large Language Models (LLMs) and APIs",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module covers the core concepts of Large Language Models (LLMs), their architecture, and how to interact with them using APIs from providers like OpenAI and Hugging Face. You'll learn about different LLM architectures (Transformer-based), prompt engineering, and tokenization.",
+            "keyConcepts": [
+              {
+                "title": "Transformer Architecture",
+                "explanation": "The Transformer architecture is the foundation of most modern LLMs. It relies on self-attention mechanisms to weigh the importance of different parts of the input sequence when processing it. This allows the model to capture long-range dependencies and contextual relationships between words, enabling it to generate coherent and contextually relevant text. The architecture consists of encoder and decoder layers, each containing multiple self-attention and feed-forward networks. The attention mechanism allows the model to focus on relevant parts of the input sequence when generating the output sequence. Understanding the transformer architecture is crucial for comprehending how LLMs process and generate text."
+              },
+              {
+                "title": "Prompt Engineering",
+                "explanation": "Prompt engineering involves designing effective prompts to guide LLMs towards generating desired outputs. A well-crafted prompt can significantly improve the quality and relevance of the generated text. This includes techniques like providing context, specifying the desired format, using keywords, and providing examples. Different LLMs may respond differently to the same prompt, requiring experimentation and fine-tuning. Prompt engineering is an iterative process that involves testing and refining prompts to achieve optimal results. The choice of prompt greatly impacts the generated content, influencing style, length, and accuracy. Therefore, understanding prompt engineering is vital for effectively utilizing LLMs in various applications."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "import openai\n\nopenai.api_key = 'YOUR_API_KEY'\n\nresponse = openai.Completion.create(\n  engine=\"text-davinci-003\",\n  prompt=\"Write a short summary of the book 'The Lord of the Rings'.\",\n  max_tokens=150\n)\n\nprint(response.choices[0].text)",
+                "explanation": "This Python code snippet demonstrates how to use the OpenAI API to generate a summary of a book using the 'text-davinci-003' engine. It sets the API key, defines a prompt, and then prints the generated text from the API response. Remember to replace 'YOUR_API_KEY' with your actual OpenAI API key."
+              }
+            ],
+            "personalizedTips": [
+              "Experiment with different prompts to see how they affect the output of the LLM.",
+              "Read the OpenAI and Hugging Face documentation to understand the available parameters and options for their APIs."
+            ]
+          }
+        },
+        {
+          "id": "module-1.2",
+          "title": "Retrieval-Augmented Generation (RAG)",
+          "completed": false,
+          "duration": "4 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module focuses on Retrieval-Augmented Generation (RAG), a technique to improve the accuracy and relevance of LLM responses by grounding them in external knowledge. It covers vector databases, embedding models, and the RAG pipeline.",
+            "keyConcepts": [
+              {
+                "title": "Vector Databases",
+                "explanation": "Vector databases are specialized databases designed to store and efficiently query high-dimensional vector embeddings. These embeddings represent data points (e.g., text, images, audio) in a numerical format that captures their semantic meaning. Vector databases use techniques like approximate nearest neighbor (ANN) search to quickly find the vectors that are most similar to a given query vector. This allows for efficient retrieval of relevant information for tasks like semantic search, recommendation systems, and RAG. Common vector databases include Pinecone, FAISS, and Weaviate. Choosing the right vector database depends on factors like data size, query performance requirements, and scalability needs."
+              },
+              {
+                "title": "Embedding Models",
+                "explanation": "Embedding models convert text, images, or other data into numerical vector representations that capture their semantic meaning. These vector embeddings allow us to perform mathematical operations on data and measure the similarity between different data points. For text, common embedding models include word2vec, GloVe, and BERT. These models are trained on large datasets to learn the relationships between words and phrases. The resulting embeddings can be used for a variety of tasks, including semantic search, text classification, and question answering. Embedding models are a crucial component of RAG systems, as they enable the retrieval of relevant information from a knowledge base."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from langchain.embeddings.openai import OpenAIEmbeddings\nfrom langchain.vectorstores import FAISS\nfrom langchain.document_loaders import TextLoader\n\nloader = TextLoader(\"state_of_the_union.txt\")\ndocuments = loader.load()\nembeddings = OpenAIEmbeddings()\ndb = FAISS.from_documents(documents, embeddings)\n\nquery = \"What did the president say about Ketanji Brown Jackson\"\ndocs = db.similarity_search(query)\n\nprint(docs[0].page_content)",
+                "explanation": "This code snippet demonstrates a basic RAG implementation using LangChain, OpenAI embeddings, and FAISS. It loads a text document, creates embeddings for the document chunks, stores them in a FAISS index, performs a similarity search based on a query, and prints the content of the most relevant document. This shows how to retrieve relevant context for a given query."
+              }
+            ],
+            "personalizedTips": [
+              "Experiment with different embedding models to see which one performs best for your specific use case.",
+              "Explore different vector database options and choose the one that best fits your needs."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    },
+    {
+      "id": "chapter-2",
+      "title": "AI Application Development and Deployment",
+      "modules": [
+        {
+          "id": "module-2.1",
+          "title": "Building AI Applications with LangChain",
+          "completed": false,
+          "duration": "4 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module covers LangChain, a framework for building applications powered by language models. You'll learn about LangChain's modules, including models, prompts, chains, and agents, and how to use them to build various AI applications.",
+            "keyConcepts": [
+              {
+                "title": "Chains",
+                "explanation": "Chains in LangChain are sequences of calls to language models or other utilities. They allow you to combine multiple steps into a single, coherent process. Chains can be used to perform complex tasks like question answering, text summarization, and code generation. They provide a structured way to orchestrate interactions with language models and other components. LangChain offers a variety of pre-built chains, as well as the ability to create custom chains to suit specific needs. Understanding chains is essential for building sophisticated AI applications with LangChain. They enable the creation of workflows that involve multiple steps and leverage the capabilities of different language models."
+              },
+              {
+                "title": "Agents",
+                "explanation": "Agents in LangChain are entities that use a language model to determine which actions to take. They can interact with their environment, observe the results of their actions, and learn from their experiences. Agents are useful for tasks that require reasoning, planning, and decision-making. LangChain provides a variety of agent types, including conversational agents, planning agents, and tool-using agents. Agents can be used to automate complex tasks and provide intelligent assistance to users. They represent a powerful approach to building AI systems that can adapt to changing circumstances and learn from their interactions with the world."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from langchain.llms import OpenAI\nfrom langchain.chains import LLMChain\nfrom langchain.prompts import PromptTemplate\n\nllm = OpenAI(temperature=0.9)\nprompt = PromptTemplate(\n    input_variables=[\"product\"],\n    template=\"What is a good name for a company that makes {product}?\"\n)\nchain = LLMChain(llm=llm, prompt=prompt)\n\nprint(chain.run(\"colorful socks\"))",
+                "explanation": "This code snippet demonstrates how to create a simple LLMChain in LangChain. It initializes an OpenAI language model, defines a prompt template with an input variable, creates an LLMChain that combines the model and the prompt, and then runs the chain with a specific input value. This example showcases how to use LangChain to generate creative names for a company based on its product."
+              }
+            ],
+            "personalizedTips": [
+              "Explore the different chain types available in LangChain and choose the one that best suits your needs.",
+              "Experiment with different agent types to see which one performs best for your specific task."
+            ]
+          }
+        },
+        {
+          "id": "module-2.2",
+          "title": "Deploying AI Models on Cloud Platforms (AWS/GCP/Azure)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Advanced",
+          "content": {
+            "summary": "This module provides an overview of deploying AI models on cloud platforms like AWS, GCP, and Azure. It covers containerization with Docker, model serving with tools like TensorFlow Serving and TorchServe, and deploying models as REST APIs using platforms like AWS SageMaker, GCP Vertex AI, and Azure Machine Learning.",
+            "keyConcepts": [
+              {
+                "title": "Containerization with Docker",
+                "explanation": "Docker is a platform for building, shipping, and running applications in containers. Containers provide a consistent and isolated environment for applications, ensuring that they run the same way regardless of the underlying infrastructure. Containerization simplifies deployment by packaging all the necessary dependencies, libraries, and configurations into a single unit. This eliminates compatibility issues and makes it easier to deploy applications across different environments. Docker is widely used in AI/ML deployment to package models and their dependencies, ensuring that they can be deployed consistently and reliably on cloud platforms. Understanding Docker is essential for deploying AI models in production."
+              },
+              {
+                "title": "Model Serving",
+                "explanation": "Model serving is the process of making trained AI models available for use in production. This involves loading the model, preprocessing input data, running inference, and returning the results. Model serving frameworks like TensorFlow Serving and TorchServe provide tools for managing and serving models efficiently. These frameworks support features like versioning, scaling, and monitoring. They also provide APIs for accessing the models remotely. Model serving is a critical component of AI deployment, as it enables applications to leverage the power of trained models in real-time. Choosing the right model serving framework depends on factors like the model type, performance requirements, and deployment environment."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Dockerfile",
+                "code": "FROM python:3.9-slim-buster\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nCMD [\"python\", \"app.py\"]",
+                "explanation": "This Dockerfile demonstrates how to create a Docker image for a Python-based AI application. It starts with a base Python image, sets the working directory, copies the requirements file, installs the dependencies, copies the application code, and defines the command to run the application. This provides a basic example of how to containerize an AI application for deployment."
+              }
+            ],
+            "personalizedTips": [
+              "Familiarize yourself with the specific deployment options offered by your chosen cloud platform.",
+              "Consider using a model serving framework to simplify the deployment and management of your AI models."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    }
+  ],
+  "overallProgress": 0,
+  "resumeMatchScore": 75,
+  "strengths": [
+    "Experience with Streamlit and React for AI application development.",
+    "Experience with LLM integration and prompt handling.",
+    "Familiarity with Python and related libraries (FastAPI).",
+    "Experience with PostgreSQL."
+  ],
+  "weakAreas": [
+    "Limited experience with fine-tuning open-source AI models.",
+    "Limited experience with chatbot/GenAI UI tools beyond Streamlit/React.",
+    "Basic knowledge of MLOps and model lifecycle.",
+    "Experience deploying AI models on AWS/GCP/Azure is not explicitly stated, needs to be developed.",
+    "Experience with LangChain, LlamaIndex is not explicitly stated, needs to be developed."
+  ],
+  "timeEstimate": "14 hours",
+  "interviewQuestions": [
+    {
+      "id": "q1",
+      "question": "Explain the concept of Retrieval-Augmented Generation (RAG) and its benefits.",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Think about how RAG combines information retrieval with language generation.",
+        "Consider the advantages of RAG over simply using a large language model."
+      ],
+      "sampleAnswer": "Retrieval-Augmented Generation (RAG) is a technique that enhances the performance of Large Language Models (LLMs) by grounding their responses in external knowledge. Instead of solely relying on the LLM's pre-trained knowledge, RAG first retrieves relevant information from a knowledge base (e.g., a vector database) based on the user's query. This retrieved information is then fed into the LLM along with the original query, allowing the LLM to generate responses that are more accurate, contextually relevant, and up-to-date. The benefits of RAG include improved accuracy, reduced hallucinations, and the ability to answer questions based on information not present in the LLM's training data."
+    },
+    {
+      "id": "q2",
+      "question": "Describe your experience with prompt engineering and provide an example of how you optimized a prompt for a specific task.",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Think about the different techniques used in prompt engineering.",
+        "Provide a concrete example of a prompt you worked on and the results you achieved."
+      ],
+      "sampleAnswer": "Prompt engineering is the process of designing effective prompts to elicit desired responses from Large Language Models (LLMs). My experience involves experimenting with different prompt structures, keywords, and contextual information to optimize the LLM's output for specific tasks. For instance, when building a summarization tool, I initially used a simple prompt like 'Summarize the following text:'. However, the summaries were often too generic and lacked specific details. To improve the results, I modified the prompt to include instructions like 'Summarize the following text, focusing on the key arguments and conclusions:' This refined prompt led to more informative and focused summaries, better addressing the specific requirements of the task."
+    },
+    {
+      "id": "q3",
+      "question": "How would you approach optimizing an AI application for performance, cost, and latency?",
+      "difficulty": "Hard",
+      "category": "Technical",
+      "hints": [
+        "Consider the different factors that can impact performance, cost, and latency.",
+        "Think about the trade-offs involved in optimizing for each of these factors."
+      ],
+      "sampleAnswer": "Optimizing an AI application for performance, cost, and latency involves a multi-faceted approach that considers various aspects of the system. First, I would focus on optimizing the AI model itself by exploring techniques like model quantization, pruning, and knowledge distillation to reduce its size and computational complexity. Second, I would optimize the inference pipeline by using efficient data preprocessing techniques, batch processing, and caching mechanisms. Third, I would leverage cloud platform features like autoscaling, serverless functions, and specialized hardware accelerators (e.g., GPUs, TPUs) to improve performance and reduce latency. Finally, I would continuously monitor the application's performance, cost, and latency using metrics and logs to identify bottlenecks and areas for improvement. It's crucial to consider the trade-offs between these factors, as optimizing for one may negatively impact others. For example, reducing model size may decrease accuracy, and using more powerful hardware may increase costs."
+    },
+    {
+      "id": "q4",
+      "question": "Tell me about a time you had to learn a new technology quickly to meet a project deadline. What was your approach?",
+      "difficulty": "Medium",
+      "category": "Behavioral",
+      "hints": [
+        "Focus on a specific situation.",
+        "Describe your learning process and the resources you used."
+      ],
+      "sampleAnswer": "In my previous internship at GENAI Lakes, we were tasked with integrating the Gemini API for AI-powered resume parsing into an existing ATS module. The deadline was tight, and I had no prior experience with the Gemini API. To quickly learn the technology, I started by thoroughly reviewing the official Gemini API documentation and exploring online tutorials and blog posts. I then created a small proof-of-concept project to experiment with the API's key functionalities and understand its capabilities. I also collaborated with senior engineers on the team, seeking their guidance and asking questions to clarify any doubts. Within a few days, I gained a solid understanding of the Gemini API and successfully integrated it into the ATS module, enabling AI-powered resume parsing and structured data storage in PostgreSQL. This experience taught me the importance of proactive learning, effective resource utilization, and collaboration in mastering new technologies under pressure."
+    }
+  ]
+}
+2025-11-23 07:49:02,219 - main - INFO - Module validation: Found 2 chapters with 4 total modules (required: 4-8)
+2025-11-23 07:49:02,219 - main - INFO - Successfully parsed and validated AI response with 2 chapters
+2025-11-23 07:49:02,220 - main - DEBUG - Response structure: {
+  "chapters": "list",
+  "overallProgress": "int",
+  "resumeMatchScore": "int",
+  "strengths": "list",
+  "weakAreas": "list",
+  "timeEstimate": "str",
+  "interviewQuestions": "list"
+}
+2025-11-23 07:49:02,220 - main - DEBUG - Raw Gemini response: ```json
+{
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Generative AI Fundamentals and LLMs",
+      "modules": [
+        {
+          "id": "module-1.1",
+          "title": "Large Language Models (LLMs) and APIs",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module covers the core concepts of Large Language Models (LLMs), their architecture, and how to interact with them using APIs from providers like OpenAI and Hugging Face. You'll learn about different LLM architectures (Transformer-based), prompt engineering, and tokenization.",
+            "keyConcepts": [
+              {
+                "title": "Transformer Architecture",
+                "explanation": "The Transformer architecture is the foundation of most modern LLMs. It relies on self-attention mechanisms to weigh the importance of different parts of the input sequence when processing it. This allows the model to capture long-range dependencies and contextual relationships between words, enabling it to generate coherent and contextually relevant text. The architecture consists of encoder and decoder layers, each containing multiple self-attention and feed-forward networks. The attention mechanism allows the model to focus on relevant parts of the input sequence when generating the output sequence. Understanding the transformer architecture is crucial for comprehending how LLMs process and generate text."
+              },
+              {
+                "title": "Prompt Engineering",
+                "explanation": "Prompt engineering involves designing effective prompts to guide LLMs towards generating desired outputs. A well-crafted prompt can significantly improve the quality and relevance of the generated text. This includes techniques like providing context, specifying the desired format, using keywords, and providing examples. Different LLMs may respond differently to the same prompt, requiring experimentation and fine-tuning. Prompt engineering is an iterative process that involves testing and refining prompts to achieve optimal results. The choice of prompt greatly impacts the generated content, influencing style, length, and accuracy. Therefore, understanding prompt engineering is vital for effectively utilizing LLMs in various applications."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "import openai\n\nopenai.api_key = 'YOUR_API_KEY'\n\nresponse = openai.Completion.create(\n  engine=\"text-davinci-003\",\n  prompt=\"Write a short summary of the book 'The Lord of the Rings'.\",\n  max_tokens=150\n)\n\nprint(response.choices[0].text)",
+                "explanation": "This Python code snippet demonstrates how to use the OpenAI API to generate a summary of a book using the 'text-davinci-003' engine. It sets the API key, defines a prompt, and then prints the generated text from the API response. Remember to replace 'YOUR_API_KEY' with your actual OpenAI API key."
+              }
+            ],
+            "personalizedTips": [
+              "Experiment with different prompts to see how they affect the output of the LLM.",
+              "Read the OpenAI and Hugging Face documentation to understand the available parameters and options for their APIs."
+            ]
+          }
+        },
+        {
+          "id": "module-1.2",
+          "title": "Retrieval-Augmented Generation (RAG)",
+          "completed": false,
+          "duration": "4 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module focuses on Retrieval-Augmented Generation (RAG), a technique to improve the accuracy and relevance of LLM responses by grounding them in external knowledge. It covers vector databases, embedding models, and the RAG pipeline.",
+            "keyConcepts": [
+              {
+                "title": "Vector Databases",
+                "explanation": "Vector databases are specialized databases designed to store and efficiently query high-dimensional vector embeddings. These embeddings represent data points (e.g., text, images, audio) in a numerical format that captures their semantic meaning. Vector databases use techniques like approximate nearest neighbor (ANN) search to quickly find the vectors that are most similar to a given query vector. This allows for efficient retrieval of relevant information for tasks like semantic search, recommendation systems, and RAG. Common vector databases include Pinecone, FAISS, and Weaviate. Choosing the right vector database depends on factors like data size, query performance requirements, and scalability needs."
+              },
+              {
+                "title": "Embedding Models",
+                "explanation": "Embedding models convert text, images, or other data into numerical vector representations that capture their semantic meaning. These vector embeddings allow us to perform mathematical operations on data and measure the similarity between different data points. For text, common embedding models include word2vec, GloVe, and BERT. These models are trained on large datasets to learn the relationships between words and phrases. The resulting embeddings can be used for a variety of tasks, including semantic search, text classification, and question answering. Embedding models are a crucial component of RAG systems, as they enable the retrieval of relevant information from a knowledge base."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from langchain.embeddings.openai import OpenAIEmbeddings\nfrom langchain.vectorstores import FAISS\nfrom langchain.document_loaders import TextLoader\n\nloader = TextLoader(\"state_of_the_union.txt\")\ndocuments = loader.load()\nembeddings = OpenAIEmbeddings()\ndb = FAISS.from_documents(documents, embeddings)\n\nquery = \"What did the president say about Ketanji Brown Jackson\"\ndocs = db.similarity_search(query)\n\nprint(docs[0].page_content)",
+                "explanation": "This code snippet demonstrates a basic RAG implementation using LangChain, OpenAI embeddings, and FAISS. It loads a text document, creates embeddings for the document chunks, stores them in a FAISS index, performs a similarity search based on a query, and prints the content of the most relevant document. This shows how to retrieve relevant context for a given query."
+              }
+            ],
+            "personalizedTips": [
+              "Experiment with different embedding models to see which one performs best for your specific use case.",
+              "Explore different vector database options and choose the one that best fits your needs."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    },
+    {
+      "id": "chapter-2",
+      "title": "AI Application Development and Deployment",
+      "modules": [
+        {
+          "id": "module-2.1",
+          "title": "Building AI Applications with LangChain",
+          "completed": false,
+          "duration": "4 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module covers LangChain, a framework for building applications powered by language models. You'll learn about LangChain's modules, including models, prompts, chains, and agents, and how to use them to build various AI applications.",
+            "keyConcepts": [
+              {
+                "title": "Chains",
+                "explanation": "Chains in LangChain are sequences of calls to language models or other utilities. They allow you to combine multiple steps into a single, coherent process. Chains can be used to perform complex tasks like question answering, text summarization, and code generation. They provide a structured way to orchestrate interactions with language models and other components. LangChain offers a variety of pre-built chains, as well as the ability to create custom chains to suit specific needs. Understanding chains is essential for building sophisticated AI applications with LangChain. They enable the creation of workflows that involve multiple steps and leverage the capabilities of different language models."
+              },
+              {
+                "title": "Agents",
+                "explanation": "Agents in LangChain are entities that use a language model to determine which actions to take. They can interact with their environment, observe the results of their actions, and learn from their experiences. Agents are useful for tasks that require reasoning, planning, and decision-making. LangChain provides a variety of agent types, including conversational agents, planning agents, and tool-using agents. Agents can be used to automate complex tasks and provide intelligent assistance to users. They represent a powerful approach to building AI systems that can adapt to changing circumstances and learn from their interactions with the world."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from langchain.llms import OpenAI\nfrom langchain.chains import LLMChain\nfrom langchain.prompts import PromptTemplate\n\nllm = OpenAI(temperature=0.9)\nprompt = PromptTemplate(\n    input_variables=[\"product\"],\n    template=\"What is a good name for a company that makes {product}?\"\n)\nchain = LLMChain(llm=llm, prompt=prompt)\n\nprint(chain.run(\"colorful socks\"))",
+                "explanation": "This code snippet demonstrates how to create a simple LLMChain in LangChain. It initializes an OpenAI language model, defines a prompt template with an input variable, creates an LLMChain that combines the model and the prompt, and then runs the chain with a specific input value. This example showcases how to use LangChain to generate creative names for a company based on its product."
+              }
+            ],
+            "personalizedTips": [
+              "Explore the different chain types available in LangChain and choose the one that best suits your needs.",
+              "Experiment with different agent types to see which one performs best for your specific task."
+            ]
+          }
+        },
+        {
+          "id": "module-2.2",
+          "title": "Deploying AI Models on Cloud Platforms (AWS/GCP/Azure)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Advanced",
+          "content": {
+            "summary": "This module provides an overview of deploying AI models on cloud platforms like AWS, GCP, and Azure. It covers containerization with Docker, model serving with tools like TensorFlow Serving and TorchServe, and deploying models as REST APIs using platforms like AWS SageMaker, GCP Vertex AI, and Azure Machine Learning.",
+            "keyConcepts": [
+              {
+                "title": "Containerization with Docker",
+                "explanation": "Docker is a platform for building, shipping, and running applications in containers. Containers provide a consistent and isolated environment for applications, ensuring that they run the same way regardless of the underlying infrastructure. Containerization simplifies deployment by packaging all the necessary dependencies, libraries, and configurations into a single unit. This eliminates compatibility issues and makes it easier to deploy applications across different environments. Docker is widely used in AI/ML deployment to package models and their dependencies, ensuring that they can be deployed consistently and reliably on cloud platforms. Understanding Docker is essential for deploying AI models in production."
+              },
+              {
+                "title": "Model Serving",
+                "explanation": "Model serving is the process of making trained AI models available for use in production. This involves loading the model, preprocessing input data, running inference, and returning the results. Model serving frameworks like TensorFlow Serving and TorchServe provide tools for managing and serving models efficiently. These frameworks support features like versioning, scaling, and monitoring. They also provide APIs for accessing the models remotely. Model serving is a critical component of AI deployment, as it enables applications to leverage the power of trained models in real-time. Choosing the right model serving framework depends on factors like the model type, performance requirements, and deployment environment."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Dockerfile",
+                "code": "FROM python:3.9-slim-buster\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nCMD [\"python\", \"app.py\"]",
+                "explanation": "This Dockerfile demonstrates how to create a Docker image for a Python-based AI application. It starts with a base Python image, sets the working directory, copies the requirements file, installs the dependencies, copies the application code, and defines the command to run the application. This provides a basic example of how to containerize an AI application for deployment."
+              }
+            ],
+            "personalizedTips": [
+              "Familiarize yourself with the specific deployment options offered by your chosen cloud platform.",
+              "Consider using a model serving framework to simplify the deployment and management of your AI models."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    }
+  ],
+  "overallProgress": 0,
+  "resumeMatchScore": 75,
+  "strengths": [
+    "Experience with Streamlit and React for AI application development.",
+    "Experience with LLM integration and prompt handling.",
+    "Familiarity with Python and related libraries (FastAPI).",
+    "Experience with PostgreSQL."
+  ],
+  "weakAreas": [
+    "Limited experience with fine-tuning open-source AI models.",
+    "Limited experience with chatbot/GenAI UI tools beyond Streamlit/React.",
+    "Basic knowledge of MLOps and model lifecycle.",
+    "Experience deploying AI models on AWS/GCP/Azure is not explicitly stated, needs to be developed.",
+    "Experience with LangChain, LlamaIndex is not explicitly stated, needs to be developed."
+  ],
+  "timeEstimate": "14 hours",
+  "interviewQuestions": [
+    {
+      "id": "q1",
+      "question": "Explain the concept of Retrieval-Augmented Generation (RAG) and its benefits.",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Think about how RAG combines information retrieval with language generation.",
+        "Consider the advantages of RAG over simply using a large language model."
+      ],
+      "sampleAnswer": "Retrieval-Augmented Generation (RAG) is a technique that enhances the performance of Large Language Models (LLMs) by grounding their responses in external knowledge. Instead of solely relying on the LLM's pre-trained knowledge, RAG first retrieves relevant information from a knowledge base (e.g., a vector database) based on the user's query. This retrieved information is then fed into the LLM along with the original query, allowing the LLM to generate responses that are more accurate, contextually relevant, and up-to-date. The benefits of RAG include improved accuracy, reduced hallucinations, and the ability to answer questions based on information not present in the LLM's training data."
+    },
+    {
+      "id": "q2",
+      "question": "Describe your experience with prompt engineering and provide an example of how you optimized a prompt for a specific task.",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Think about the different techniques used in prompt engineering.",
+        "Provide a concrete example of a prompt you worked on and the results you achieved."
+      ],
+      "sampleAnswer": "Prompt engineering is the process of designing effective prompts to elicit desired responses from Large Language Models (LLMs). My experience involves experimenting with different prompt structures, keywords, and contextual information to optimize the LLM's output for specific tasks. For instance, when building a summarization tool, I initially used a simple prompt like 'Summarize the following text:'. However, the summaries were often too generic and lacked specific details. To improve the results, I modified the prompt to include instructions like 'Summarize the following text, focusing on the key arguments and conclusions:' This refined prompt led to more informative and focused summaries, better addressing the specific requirements of the task."
+    },
+    {
+      "id": "q3",
+      "question": "How would you approach optimizing an AI application for performance, cost, and latency?",
+      "difficulty": "Hard",
+      "category": "Technical",
+      "hints": [
+        "Consider the different factors that can impact performance, cost, and latency.",
+        "Think about the trade-offs involved in optimizing for each of these factors."
+      ],
+      "sampleAnswer": "Optimizing an AI application for performance, cost, and latency involves a multi-faceted approach that considers various aspects of the system. First, I would focus on optimizing the AI model itself by exploring techniques like model quantization, pruning, and knowledge distillation to reduce its size and computational complexity. Second, I would optimize the inference pipeline by using efficient data preprocessing techniques, batch processing, and caching mechanisms. Third, I would leverage cloud platform features like autoscaling, serverless functions, and specialized hardware accelerators (e.g., GPUs, TPUs) to improve performance and reduce latency. Finally, I would continuously monitor the application's performance, cost, and latency using metrics and logs to identify bottlenecks and areas for improvement. It's crucial to consider the trade-offs between these factors, as optimizing for one may negatively impact others. For example, reducing model size may decrease accuracy, and using more powerful hardware may increase costs."
+    },
+    {
+      "id": "q4",
+      "question": "Tell me about a time you had to learn a new technology quickly to meet a project deadline. What was your approach?",
+      "difficulty": "Medium",
+      "category": "Behavioral",
+      "hints": [
+        "Focus on a specific situation.",
+        "Describe your learning process and the resources you used."
+      ],
+      "sampleAnswer": "In my previous internship at GENAI Lakes, we were tasked with integrating the Gemini API for AI-powered resume parsing into an existing ATS module. The deadline was tight, and I had no prior experience with the Gemini API. To quickly learn the technology, I started by thoroughly reviewing the official Gemini API documentation and exploring online tutorials and blog posts. I then created a small proof-of-concept project to experiment with the API's key functionalities and understand its capabilities. I also collaborated with senior engineers on the team, seeking their guidance and asking questions to clarify any doubts. Within a few days, I gained a solid understanding of the Gemini API and successfully integrated it into the ATS module, enabling AI-powered resume parsing and structured data storage in PostgreSQL. This experience taught me the importance of proactive learning, effective resource utilization, and collaboration in mastering new technologies under pressure."
+    }
+  ]
+}
+```
+2025-11-23 07:49:02,224 - main - INFO - Successfully generated learning path
+2025-11-23 07:49:02,225 - main - INFO - Threshold scores to add: {'skillScore': 75.0, 'experienceScore': 80.0, 'responsibilityScore': 70.0, 'domainScore': 65.0, 'softSkillScore': 85.0, 'thresholdScore': 74.75}
+2025-11-23 07:49:02,225 - main - INFO - Final result thresholdScore: 74.75
+2025-11-23 07:49:02,226 - main - INFO - All threshold-related scores in result: thresholdScore=74.75, skillScore=75.0
+2025-11-23 07:49:02,226 - main - INFO - Successfully prepared response with all required fields
+2025-11-23 07:49:02,226 - main - INFO - Response includes thresholdScore: 74.75
+2025-11-23 07:49:02,226 - main - INFO - Response includes 2 chapters
+2025-11-23 07:49:02,227 - main - INFO - Response keys: ['chapters', 'overallProgress', 'resumeMatchScore', 'strengths', 'weakAreas', 'timeEstimate', 'interviewQuestions', 'thresholdScore', 'skillScore', 'experienceScore', 'responsibilityScore', 'domainScore', 'softSkillScore']
+2025-11-23 07:49:35,557 - main - INFO - Generating final exam questions...
+2025-11-23 07:49:49,597 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "exam_id": "exam-f496bfab",
+  "title": "Final Assessment Exam",
+  "total_questions": 15,
+  "total_points": 40,
+  "time_limit_minutes": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which architecture is the foundation of most modern LLMs, as mentioned in Module 1?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Technical",
+      "options": [
+        "Option A: Recurrent Neural Network (RNN)",
+        "Option B: Convolutional Neural Network (CNN)",
+        "Option C: Transformer Architecture",
+        "Option D: Generative Adversarial Network (GAN)"
+      ],
+      "correct_answer": "Option C",
+      "points": 1,
+      "explanation": "Module 1 explicitly states that the Transformer architecture is the foundation of most modern LLMs."
+    },
+    {
+      "id": "q2",
+      "question": "In Module 1, what is the purpose of prompt engineering?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To reduce the size of the LLM.",
+        "Option B: To improve the speed of the LLM.",
+        "Option C: To guide LLMs towards generating desired outputs.",
+        "Option D: To encrypt the input data for security."
+      ],
+      "correct_answer": "Option C",
+      "points": 2,
+      "explanation": "Prompt engineering, as described in Module 1, is about designing effective prompts to get the desired output from the LLM."
+    },
+    {
+      "id": "q3",
+      "question": "According to Module 2, what is the primary function of vector databases in RAG?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To store raw text data.",
+        "Option B: To store and efficiently query high-dimensional vector embeddings.",
+        "Option C: To train embedding models.",
+        "Option D: To manage API keys for LLMs."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 2 defines vector databases as specialized databases designed to store and efficiently query high-dimensional vector embeddings."
+    },
+    {
+      "id": "q4",
+      "question": "What do embedding models do, as discussed in Module 2?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Technical",
+      "options": [
+        "Option A: They translate languages.",
+        "Option B: They convert data into numerical vector representations.",
+        "Option C: They generate synthetic data.",
+        "Option D: They compress data for storage."
+      ],
+      "correct_answer": "Option B",
+      "points": 1,
+      "explanation": "Embedding models, according to Module 2, convert text, images, or other data into numerical vector representations."
+    },
+    {
+      "id": "q5",
+      "question": "In LangChain, what is the purpose of 'Chains' as described in Module 3?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To manage API keys for different LLMs.",
+        "Option B: To create vector embeddings of text data.",
+        "Option C: To define the structure of the LLM itself.",
+        "Option D: To combine multiple steps into a single, coherent process."
+      ],
+      "correct_answer": "Option D",
+      "points": 3,
+      "explanation": "Module 3 explains that Chains in LangChain are sequences of calls to language models or other utilities, combining multiple steps."
+    },
+    {
+      "id": "q6",
+      "question": "According to Module 3, what is the role of 'Agents' in LangChain?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To fine-tune pre-trained language models.",
+        "Option B: To determine which actions to take using a language model.",
+        "Option C: To preprocess text data for embedding.",
+        "Option D: To monitor the performance of deployed models."
+      ],
+      "correct_answer": "Option B",
+      "points": 2,
+      "explanation": "Module 3 describes Agents as entities that use a language model to decide what actions to take."
+    },
+    {
+      "id": "q7",
+      "question": "What is the purpose of containerization with Docker, as explained in Module 4?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To train AI models faster.",
+        "Option B: To provide a consistent and isolated environment for applications.",
+        "Option C: To reduce the cost of cloud computing.",
+        "Option D: To automatically generate code for AI models."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 4 states that Docker provides a consistent and isolated environment for applications, ensuring they run the same way regardless of the environment."
+    },
+    {
+      "id": "q8",
+      "question": "According to Module 4, what does 'Model Serving' involve?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: Only training the AI model.",
+        "Option B: Loading the model, preprocessing input data, running inference, and returning the results.",
+        "Option C: Only storing the trained model.",
+        "Option D: Only monitoring the model's performance."
+      ],
+      "correct_answer": "Option B",
+      "points": 2,
+      "explanation": "Module 4 defines Model Serving as the process of making trained AI models available for use, including loading, preprocessing, inference, and returning results."
+    },
+    {
+      "id": "q9",
+      "question": "Based on the Python code example in Module 1 using the OpenAI API, what function is used to generate text?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Practical Application",
+      "options": [
+        "Option A: openai.Model.train",
+        "Option B: openai.Completion.create",
+        "Option C: openai.Text.generate",
+        "Option D: openai.API.request"
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "The code example in Module 1 uses `openai.Completion.create` to generate text using the OpenAI API."
+    },
+    {
+      "id": "q10",
+      "question": "Referring to the LangChain code example in Module 3, what parameter is passed to the OpenAI LLM to control the randomness of the output?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Practical Application",
+      "options": [
+        "Option A: creativity",
+        "Option B: randomness",
+        "Option C: temperature",
+        "Option D: variance"
+      ],
+      "correct_answer": "Option C",
+      "points": 3,
+      "explanation": "The LangChain code example in Module 3 uses the `temperature` parameter to control the randomness of the output."
+    },
+    {
+      "id": "q11",
+      "question": "Consider the Dockerfile example in Module 4. What is the purpose of the `COPY requirements.txt .` line?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Practical Application",
+      "options": [
+        "Option A: To copy the entire application code.",
+        "Option B: To copy the file containing the Python package dependencies.",
+        "Option C: To copy the trained AI model.",
+        "Option D: To copy the Docker configuration file."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "In the Dockerfile example, `COPY requirements.txt .` copies the `requirements.txt` file, which lists the Python package dependencies, into the container."
+    },
+    {
+      "id": "q12",
+      "question": "Module 1 suggests experimenting with different prompts. What is the MOST likely reason for this recommendation?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Conceptual",
+      "options": [
+        "Option A: To reduce the computational cost of using the LLM.",
+        "Option B: To improve the quality and relevance of the generated text.",
+        "Option C: To avoid exceeding API rate limits.",
+        "Option D: To test the security of the LLM."
+      ],
+      "correct_answer": "Option B",
+      "points": 2,
+      "explanation": "The tip in Module 1 suggests experimenting with prompts to improve the output quality and relevance."
+    },
+    {
+      "id": "q13",
+      "question": "According to the tips in Module 2, why should you explore different vector database options?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Conceptual",
+      "options": [
+        "Option A: All vector databases are identical in performance.",
+        "Option B: To find the one that best fits your specific needs.",
+        "Option C: To avoid using vector databases altogether.",
+        "Option D: Vector databases are only useful for image data."
+      ],
+      "correct_answer": "Option B",
+      "points": 2,
+      "explanation": "Module 2 advises exploring different vector database options to find the one that best suits your needs."
+    },
+    {
+      "id": "q14",
+      "question": "Based on the tips in Module 4, what is the advantage of using a model serving framework?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Conceptual",
+      "options": [
+        "Option A: It simplifies the training process.",
+        "Option B: It simplifies the deployment and management of AI models.",
+        "Option C: It eliminates the need for Docker.",
+        "Option D: It automatically generates training data."
+      ],
+      "correct_answer": "Option B",
+      "points": 2,
+      "explanation": "Module 4 suggests using a model serving framework to simplify the deployment and management of AI models."
+    },
+      {
+      "id": "q15",
+      "question": "What is the purpose of the RUN command in the Dockerfile example from Module 4?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Practical Application",
+      "options": [
+        "Option A: To execute the Python script.",
+        "Option B: To install the required Python packages.",
+        "Option C: To create a new user.",
+        "Option D: To define environment variables."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "The RUN command, specifically `RUN pip install --no-cache-dir -r requirements.txt`, is used to install the Python packages listed in the requirements.txt file."
+    }
+  ]
+}
+2025-11-23 07:49:49,600 - main - INFO - Generated exam with 15 questions
+2025-11-23 07:53:14,143 - main - INFO - Grading exam exam-f496bfab with 15 answers
+2025-11-23 07:53:21,337 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "exam_id": "exam-f496bfab",
+  "total_score": 45,
+  "max_score": 50,
+  "percentage": 90,
+  "grade": "A",
+  "results": [
+    {
+      "question_id": "q1",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Excellent answer! You correctly identified the Transformer Architecture."
+    },
+    {
+      "question_id": "q2",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct! Prompt engineering is indeed about guiding LLMs."
+    },
+    {
+      "question_id": "q3",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Spot on! Vector databases are crucial for efficient vector storage and retrieval."
+    },
+    {
+      "question_id": "q4",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct. Embeddings are numerical vector representations of data."
+    },
+    {
+      "question_id": "q5",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct! Chains are designed to combine multiple steps."
+    },
+    {
+      "question_id": "q6",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct. Agents use language models to determine actions."
+    },
+    {
+      "question_id": "q7",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct! Containers provide isolated environments."
+    },
+    {
+      "question_id": "q8",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Excellent! You accurately described the typical steps in model serving."
+    },
+    {
+      "question_id": "q9",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct! That's the correct function for creating completions with the OpenAI API."
+    },
+    {
+      "question_id": "q10",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct! Temperature controls the randomness of the output."
+    },
+    {
+      "question_id": "q11",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct! Copying the requirements file ensures dependencies are available in the container."
+    },
+    {
+      "question_id": "q12",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct! Fine-tuning improves the quality and relevance of generated text."
+    },
+    {
+      "question_id": "q13",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct! Choosing the right model depends on your specific needs."
+    },
+    {
+      "question_id": "q14",
+      "score": 2,
+      "max_points": 3,
+      "is_correct": false,
+      "feedback": "Incorrect. While transfer learning can indirectly simplify aspects of training, its primary benefit isn't simplifying the training process itself, but rather leveraging pre-trained knowledge. It can reduce the amount of data needed and training time, but the process itself isn't necessarily simpler."
+    },
+    {
+      "question_id": "q15",
+      "score": 3,
+      "max_points": 3,
+      "is_correct": true,
+      "feedback": "Correct! The command executes the Python script."
+    }
+  ],
+  "overall_feedback": "Excellent performance overall! You have a strong grasp of the fundamental concepts. Keep up the great work!",
+  "strengths": [
+    "Understanding of LLM architectures and functionalities",
+    "Knowledge of prompt engineering and model serving",
+    "Familiarity with key tools and techniques in the field"
+  ],
+  "areas_for_improvement": [
+    "Further exploration of transfer learning and its nuances"
+  ]
+}
+2025-11-23 07:53:21,339 - main - INFO - User passed exam with 90%. Issuing NFT certificate...
+2025-11-23 07:53:21,415 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.pinata.cloud:443
+2025-11-23 07:53:23,817 - urllib3.connectionpool - DEBUG - https://api.pinata.cloud:443 "POST /pinning/pinJSONToIPFS HTTP/1.1" 401 143
+2025-11-23 07:53:23,820 - main - ERROR - Pinata API error: 401 - {"error":{"reason":"INVALID_API_KEYS","details":"Invalid API key provided abce61c00581d6d0ba2be9c2ad62ad7dd1047701e4e5abb32a37627692b09533, "}}
+2025-11-23 07:53:23,822 - main - ERROR - Error uploading to Pinata: 500: Failed to upload to IPFS: {"error":{"reason":"INVALID_API_KEYS","details":"Invalid API key provided abce61c00581d6d0ba2be9c2ad62ad7dd1047701e4e5abb32a37627692b09533, "}}
+2025-11-23 07:53:23,822 - main - ERROR - Error issuing certificate: 500: Error uploading to IPFS: 500: Failed to upload to IPFS: {"error":{"reason":"INVALID_API_KEYS","details":"Invalid API key provided abce61c00581d6d0ba2be9c2ad62ad7dd1047701e4e5abb32a37627692b09533, "}}
+2025-11-23 07:53:23,825 - main - INFO - Graded exam exam-f496bfab: 90%
+2025-11-23 08:00:36,937 - main - INFO - Successfully initialized Gemini model
+2025-11-23 08:00:42,090 - main - INFO - Successfully initialized Gemini model
+2025-11-23 08:01:16,610 - main - INFO - Successfully initialized Gemini model
+2025-11-23 08:02:35,737 - main - INFO - Successfully initialized Gemini model
+2025-11-23 08:04:47,321 - main - INFO - User logged in: vishnumaxpolla32@gmail.com
+2025-11-23 08:05:04,042 - main - INFO - Successfully initialized Gemini model
+2025-11-23 08:05:21,097 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 08:05:21,098 - python_multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-11-23 08:05:21,099 - python_multipart.multipart - DEBUG - Calling on_header_value with data[63:137]
+2025-11-23 08:05:21,099 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:05:21,099 - python_multipart.multipart - DEBUG - Calling on_header_field with data[139:151]
+2025-11-23 08:05:21,099 - python_multipart.multipart - DEBUG - Calling on_header_value with data[153:168]
+2025-11-23 08:05:21,099 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:05:21,100 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 08:05:21,100 - python_multipart.multipart - DEBUG - Calling on_part_data with data[172:67153]
+2025-11-23 08:05:21,101 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 08:05:21,101 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 08:05:21,101 - python_multipart.multipart - DEBUG - Calling on_header_field with data[67197:67216]
+2025-11-23 08:05:21,101 - python_multipart.multipart - DEBUG - Calling on_header_value with data[67218:67251]
+2025-11-23 08:05:21,101 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:05:21,101 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 08:05:21,102 - python_multipart.multipart - DEBUG - Calling on_part_data with data[67255:70338]
+2025-11-23 08:05:21,102 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 08:05:21,102 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 08:05:21,102 - python_multipart.multipart - DEBUG - Calling on_header_field with data[70382:70401]
+2025-11-23 08:05:21,103 - python_multipart.multipart - DEBUG - Calling on_header_value with data[70403:70437]
+2025-11-23 08:05:21,103 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:05:21,103 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 08:05:21,103 - python_multipart.multipart - DEBUG - Calling on_part_data with data[70441:70449]
+2025-11-23 08:05:21,103 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 08:05:21,104 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 08:05:21,104 - python_multipart.multipart - DEBUG - Calling on_header_field with data[70493:70512]
+2025-11-23 08:05:21,104 - python_multipart.multipart - DEBUG - Calling on_header_value with data[70514:70546]
+2025-11-23 08:05:21,104 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:05:21,104 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 08:05:21,105 - python_multipart.multipart - DEBUG - Calling on_part_data with data[70550:70560]
+2025-11-23 08:05:21,105 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 08:05:21,105 - python_multipart.multipart - DEBUG - Calling on_end with no data
+2025-11-23 08:05:21,112 - main - INFO - Received upload request for file: Resume Vishnu Vardhan Polla Updated.pdf
+2025-11-23 08:05:21,112 - main - INFO - Extracting text from uploaded file...
+2025-11-23 08:05:21,226 - main - INFO - Calculating threshold score...
+2025-11-23 08:05:21,227 - main - INFO - Calculating threshold score...
+2025-11-23 08:05:21,227 - main - DEBUG - Sending request to Gemini for threshold score calculation...
+2025-11-23 08:05:23,421 - main - INFO - Raw Gemini threshold score response: ```json
+{
+    "skillScore": 75,
+    "experienceScore": 80,
+    "responsibilityScore": 70,
+    "domainScore": 65,
+    "softSkillScore": 85
+}
+```...
+2025-11-23 08:05:23,422 - main - DEBUG - Cleaned AI response for JSON parsing: {
+    "skillScore": 75,
+    "experienceScore": 80,
+    "responsibilityScore": 70,
+    "domainScore": 65,
+    "softSkillScore": 85
+}
+2025-11-23 08:05:23,422 - main - INFO - Parsed scores data: {'skillScore': 75, 'experienceScore': 80, 'responsibilityScore': 70, 'domainScore': 65, 'softSkillScore': 85}
+2025-11-23 08:05:23,422 - main - INFO - Calculated threshold score: 74.75
+2025-11-23 08:05:23,422 - main - DEBUG - Individual scores: {'skillScore': 75.0, 'experienceScore': 80.0, 'responsibilityScore': 70.0, 'domainScore': 65.0, 'softSkillScore': 85.0, 'thresholdScore': 74.75}
+2025-11-23 08:05:23,422 - main - INFO - Threshold scores calculated: {'skillScore': 75.0, 'experienceScore': 80.0, 'responsibilityScore': 70.0, 'domainScore': 65.0, 'softSkillScore': 85.0, 'thresholdScore': 74.75}
+2025-11-23 08:05:23,423 - main - INFO - Generating learning path...
+2025-11-23 08:05:23,423 - main - INFO - Starting learning path generation...
+2025-11-23 08:05:23,423 - main - DEBUG - Resume text (first 500 chars): POLLA VISHNU V ARDHAN
+W eb Dev elop er In tern
+vishn umaxp olla32@gmail.com | 8523851643
+Link edin | GitHub | LeetCo de
+Educa tion
+Aurora Deemed to b e Univ ersit y Hyderabad
+Articial In telligence & Mac hine Learning Bac helor of T ec hnology Septem b er 2023 - Septem b er2027
+Sri Chaitan y a Junior College. Hyderabad
+In termediate Senior Secondary Class -12 2021 - 2023
+P ercen tage: 95.5 %
+Bhadrac halam Public Sc ho ol & Junior College Bhadrac halam
+Degree in Secondary Sc ho ol Class - 10 202...
+2025-11-23 08:05:23,423 - main - DEBUG - Job Description (first 500 chars): Artificial Intelligence/AI Developer
+Dimakh Consultants
+2.421 Reviews
+Company Logo
+2 - 5 years
+Not Disclosed
+Pune
+Send me jobs like this
+Posted: 3+ weeks ago
+Openings: 1
+Applicants: 100+
+Save
+Apply on company site
+Company Logo
+Artificial Intelligence/AI Developer
+Dimakh Consultants
+2.421 Reviews
+Send me jobs like thisApply on company site
+Job highlights
+Certifications in AI / ML,Deep Learning,or Generative AI (preferred). Technical Skills: . Strong programming skills in Python...
+2025-11-23 08:05:23,424 - main - DEBUG - Days until interview: 7
+2025-11-23 08:05:23,424 - main - INFO - Sending request to Gemini API...
+2025-11-23 08:05:42,887 - main - INFO - Received response from Gemini API in 19.46 seconds
+2025-11-23 08:05:42,887 - main - DEBUG - Raw AI response (first 1000 chars): ```json
+{
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Generative AI and LLMs Fundamentals",
+      "modules": [
+        {
+          "id": "module-1-1",
+          "title": "Introduction to Large Language Models (LLMs)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module introduces Large Language Models (LLMs), their architecture, and applications. It covers key concepts like transformers, attention mechanisms, and pre-training/fine-tuning.",
+            "keyConcepts": [
+              {
+                "title": "Transformer Architecture",
+                "explanation": "Transformer architecture is a neural network architecture that relies on self-attention mechanisms to weigh the importance of different parts of the input sequence. Unlike recurrent neural networks (RNNs), transformers can process the entire input sequence in parallel, which significantly speeds...
+2025-11-23 08:05:42,888 - main - DEBUG - Raw AI response length: 16895
+2025-11-23 08:05:42,889 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Generative AI and LLMs Fundamentals",
+      "modules": [
+        {
+          "id": "module-1-1",
+          "title": "Introduction to Large Language Models (LLMs)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module introduces Large Language Models (LLMs), their architecture, and applications. It covers key concepts like transformers, attention mechanisms, and pre-training/fine-tuning.",
+            "keyConcepts": [
+              {
+                "title": "Transformer Architecture",
+                "explanation": "Transformer architecture is a neural network architecture that relies on self-attention mechanisms to weigh the importance of different parts of the input sequence. Unlike recurrent neural networks (RNNs), transformers can process the entire input sequence in parallel, which significantly speeds up training. The main components include the encoder and decoder layers, multi-head attention, and feed-forward networks. This parallel processing capability makes transformers particularly effective for handling long sequences of data, such as text, and forms the basis for many modern LLMs."
+              },
+              {
+                "title": "Attention Mechanisms",
+                "explanation": "Attention mechanisms are a crucial component of transformer models, allowing the model to focus on the most relevant parts of the input sequence when making predictions. Specifically, self-attention allows each word in the input to attend to all other words, capturing dependencies and relationships between them. This is achieved by calculating attention weights that indicate the importance of each word relative to the others. These weights are then used to create a weighted sum of the input embeddings, which is used in subsequent layers. Attention mechanisms enable the model to understand context and relationships between words, improving performance on tasks such as machine translation, text summarization, and question answering."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from transformers import pipeline\n\ngenerator = pipeline('text-generation', model='gpt2')\n\ntext = generator(\n    \"The quick brown fox\",\n    max_length=30,\n    num_return_sequences=2,\n)",
+                "explanation": "This code snippet uses the Hugging Face Transformers library to generate text using the GPT-2 model. It initializes a text generation pipeline, provides a starting prompt, and generates two sequences of text with a maximum length of 30 tokens."
+              }
+            ],
+            "personalizedTips": [
+              "Focus on understanding the conceptual underpinnings of LLMs rather than memorizing specific architectures.",
+              "Experiment with different prompts to observe how LLMs respond and refine your understanding of their behavior."
+            ]
+          }
+        },
+        {
+          "id": "module-1-2",
+          "title": "Working with OpenAI and Hugging Face APIs",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module covers the practical aspects of using OpenAI and Hugging Face APIs for interacting with LLMs. It includes authentication, making API calls, and handling responses.",
+            "keyConcepts": [
+              {
+                "title": "OpenAI API Authentication",
+                "explanation": "OpenAI API authentication requires obtaining an API key from the OpenAI platform. This key is used to authenticate your requests and track your usage. To authenticate, you typically set the API key as an environment variable or pass it directly in your code. Proper handling of API keys is crucial for security and to prevent unauthorized access to your OpenAI account. Always store your API key securely and avoid committing it to version control systems. Regularly review and rotate your API keys to minimize the risk of compromise."
+              },
+              {
+                "title": "Hugging Face Transformers",
+                "explanation": "Hugging Face Transformers is a Python library that provides pre-trained models and tools for various NLP tasks. It supports a wide range of models, including BERT, GPT, and T5. The library offers a simple and consistent API for loading models, tokenizing text, and performing inference. Hugging Face also provides a model hub where you can find and download pre-trained models for specific tasks. The library is designed to be modular and extensible, allowing you to easily customize models and training pipelines. Its integration with PyTorch and TensorFlow makes it a versatile tool for NLP research and development."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "import openai\n\nopenai.api_key = 'YOUR_API_KEY'\n\nresponse = openai.Completion.create(\n  engine=\"text-davinci-003\",\n  prompt=\"Write a tagline for an AI company\",\n  max_tokens=50\n)",
+                "explanation": "This code snippet demonstrates how to use the OpenAI API to generate text. It sets the API key, calls the `Completion.create` method with a prompt, and specifies the engine and maximum number of tokens. The response contains the generated text."
+              }
+            ],
+            "personalizedTips": [
+              "Familiarize yourself with the API documentation for both OpenAI and Hugging Face to understand the available parameters and options.",
+              "Practice handling API errors gracefully to ensure your applications are robust and resilient."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    },
+    {
+      "id": "chapter-2",
+      "title": "Prompt Engineering and RAG",
+      "modules": [
+        {
+          "id": "module-2-1",
+          "title": "Prompt Engineering Techniques",
+          "completed": false,
+          "duration": "2 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module focuses on prompt engineering techniques for eliciting desired responses from LLMs. It covers topics like few-shot learning, chain-of-thought prompting, and prompt optimization.",
+            "keyConcepts": [
+              {
+                "title": "Few-Shot Learning",
+                "explanation": "Few-shot learning is a technique where a model learns to perform a task with only a few examples. In the context of LLMs, this involves providing the model with a small number of input-output pairs in the prompt to guide its behavior. For example, you can provide a few examples of question-answer pairs to teach the model how to answer questions in a specific format. This technique allows the model to generalize to new examples without requiring extensive fine-tuning. Few-shot learning is particularly useful when labeled data is scarce or when you want to quickly adapt a model to a new task."
+              },
+              {
+                "title": "Chain-of-Thought Prompting",
+                "explanation": "Chain-of-thought prompting is a technique where you encourage the model to explain its reasoning process step-by-step before providing the final answer. This can improve the accuracy and transparency of the model's responses, especially for complex reasoning tasks. For example, you can prompt the model to first break down the problem into smaller steps, then explain how it arrived at each step, and finally provide the final answer. This technique helps the model to think more clearly and avoid making simple errors. Chain-of-thought prompting is particularly effective for tasks that require logical reasoning, such as arithmetic, problem-solving, and decision-making."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "import openai\n\nopenai.api_key = 'YOUR_API_KEY'\n\nprompt = \"\"\"Translate English to French:\n\nEnglish: Hello, how are you?\nFrench: Bonjour, comment allez-vous?\n\nEnglish: What is your name?\nFrench: Quel est votre nom?\n\nEnglish: Good morning\nFrench:\"\"\"\n\nresponse = openai.Completion.create(\n  engine=\"text-davinci-003\",\n  prompt=prompt,\n  max_tokens=50\n)",
+                "explanation": "This code snippet demonstrates few-shot learning by providing the model with a few examples of English-French translations in the prompt. The model is then asked to translate a new English phrase based on the provided examples."
+              }
+            ],
+            "personalizedTips": [
+              "Experiment with different prompt structures and wording to see how they affect the model's responses.",
+              "Use clear and concise language in your prompts to avoid confusing the model."
+            ]
+          }
+        },
+        {
+          "id": "module-2-2",
+          "title": "Retrieval-Augmented Generation (RAG)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Advanced",
+          "content": {
+            "summary": "This module introduces Retrieval-Augmented Generation (RAG), a technique for improving the accuracy and relevance of LLM responses by grounding them in external knowledge sources. It covers topics like vector databases, embedding models, and information retrieval.",
+            "keyConcepts": [
+              {
+                "title": "Vector Databases",
+                "explanation": "Vector databases are specialized databases designed to store and efficiently query high-dimensional vector embeddings. These databases are optimized for similarity search, allowing you to quickly find the vectors that are most similar to a given query vector. In the context of RAG, vector databases are used to store embeddings of documents or knowledge snippets, which are then retrieved based on the similarity to the user's query. Popular vector databases include Pinecone, FAISS, and Weaviate. These databases provide indexing and querying capabilities that are essential for building efficient and scalable RAG systems. They often support approximate nearest neighbor (ANN) search algorithms, which provide a good balance between speed and accuracy."
+              },
+              {
+                "title": "Embedding Models",
+                "explanation": "Embedding models are neural networks that map text or other types of data into high-dimensional vector spaces. These vector embeddings capture the semantic meaning of the input data, allowing you to perform similarity comparisons and other downstream tasks. In the context of RAG, embedding models are used to create vector representations of both the user's query and the documents in the knowledge base. Common embedding models include Sentence Transformers, OpenAI embeddings, and GloVe. The choice of embedding model depends on the specific application and the type of data being processed. It is important to choose a model that is well-suited to the task and that provides high-quality embeddings."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from langchain.embeddings.openai import OpenAIEmbeddings\nfrom langchain.vectorstores import FAISS\nfrom langchain.document_loaders import TextLoader\n\nloader = TextLoader(\"state_of_the_union.txt\")\ndocuments = loader.load()\nembeddings = OpenAIEmbeddings()\ndb = FAISS.from_documents(documents, embeddings)",
+                "explanation": "This code snippet demonstrates how to use Langchain to create a vector database from a text file. It loads the text file, creates embeddings using OpenAIEmbeddings, and stores the embeddings in a FAISS index."
+              }
+            ],
+            "personalizedTips": [
+              "Experiment with different vector databases and embedding models to find the best combination for your application.",
+              "Optimize your information retrieval strategy to ensure that the most relevant documents are retrieved for each query."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    }
+  ],
+  "overallProgress": 0,
+  "resumeMatchScore": 75,
+  "strengths": [
+    "Python programming skills",
+    "Experience with Generative AI and LLMs",
+    "Project experience with web applications (React, FastAPI)",
+    "Hands-on experience with AI model training and fine-tuning"
+  ],
+  "weakAreas": [
+    "Experience deploying AI models on AWS/GCP/Azure",
+    "Knowledge of Prompt Engineering and Retrieval-Augmented Generation (RAG)",
+    "Fine-tuning open-source AI models",
+    "Experience with chatbot/GenAI UI tools (Streamlit, React)",
+    "Basic knowledge of MLOps and model lifecycle"
+  ],
+  "timeEstimate": "11 hours",
+  "interviewQuestions": [
+    {
+      "id": "q1",
+      "question": "Explain the transformer architecture and its advantages over recurrent neural networks.",
+      "difficulty": "Medium",
+      "category": "technical",
+      "hints": [
+        "Focus on self-attention mechanisms.",
+        "Discuss parallel processing capabilities."
+      ],
+      "sampleAnswer": "The transformer architecture is a neural network architecture that relies on self-attention mechanisms to weigh the importance of different parts of the input sequence. Unlike recurrent neural networks (RNNs), transformers can process the entire input sequence in parallel, which significantly speeds up training. The main components include the encoder and decoder layers, multi-head attention, and feed-forward networks. This parallel processing capability makes transformers particularly effective for handling long sequences of data, such as text, and forms the basis for many modern LLMs."
+    },
+    {
+      "id": "q2",
+      "question": "Describe your experience with OpenAI APIs and Hugging Face Transformers.",
+      "difficulty": "Medium",
+      "category": "technical",
+      "hints": [
+        "Mention specific projects or tasks where you used these APIs.",
+        "Discuss any challenges you faced and how you overcame them."
+      ],
+      "sampleAnswer": "I have hands-on experience with OpenAI APIs and Hugging Face Transformers. I've used OpenAI's text-davinci-003 model for text generation and completion tasks. With Hugging Face Transformers, I've worked with models like GPT-2 and BERT for tasks such as text classification and question answering. One challenge I faced was optimizing the prompt to get the desired output from the model. I overcame this by experimenting with different prompt engineering techniques and fine-tuning the prompt based on the model's responses."
+    },
+    {
+      "id": "q3",
+      "question": "Explain the concept of Retrieval-Augmented Generation (RAG) and its benefits.",
+      "difficulty": "Hard",
+      "category": "technical",
+      "hints": [
+        "Discuss the role of vector databases and embedding models.",
+        "Explain how RAG improves the accuracy and relevance of LLM responses."
+      ],
+      "sampleAnswer": "Retrieval-Augmented Generation (RAG) is a technique for improving the accuracy and relevance of LLM responses by grounding them in external knowledge sources. It involves retrieving relevant documents from a vector database based on the user's query and then using those documents to augment the LLM's generation process. The benefits of RAG include improved accuracy, reduced hallucination, and the ability to access up-to-date information. It requires vector databases to store the embeddings of the knowledge base and embedding models to create vector representations of both the user's query and the documents."
+    },
+    {
+      "id": "q4",
+      "question": "Tell me about a time you had to learn a new technology quickly. How did you approach it?",
+      "difficulty": "Medium",
+      "category": "behavioral",
+      "hints": [
+        "Focus on your learning process.",
+        "Highlight your resourcefulness and adaptability."
+      ],
+      "sampleAnswer": "In my internship at Viswamai, I needed to quickly learn about specific LLM fine-tuning techniques to improve the performance of a generative AI model. I started by researching the fundamentals through online courses and documentation. Then, I focused on practical application by experimenting with code examples and tutorials. I also sought guidance from senior engineers, asking clarifying questions. Within a week, I was able to contribute to the project by successfully implementing the fine-tuning techniques and improving the model's output quality."
+    }
+  ]
+}
+2025-11-23 08:05:42,893 - main - INFO - Module validation: Found 2 chapters with 4 total modules (required: 4-8)
+2025-11-23 08:05:42,894 - main - INFO - Successfully parsed and validated AI response with 2 chapters
+2025-11-23 08:05:42,894 - main - DEBUG - Response structure: {
+  "chapters": "list",
+  "overallProgress": "int",
+  "resumeMatchScore": "int",
+  "strengths": "list",
+  "weakAreas": "list",
+  "timeEstimate": "str",
+  "interviewQuestions": "list"
+}
+2025-11-23 08:05:42,894 - main - DEBUG - Raw Gemini response: ```json
+{
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Generative AI and LLMs Fundamentals",
+      "modules": [
+        {
+          "id": "module-1-1",
+          "title": "Introduction to Large Language Models (LLMs)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module introduces Large Language Models (LLMs), their architecture, and applications. It covers key concepts like transformers, attention mechanisms, and pre-training/fine-tuning.",
+            "keyConcepts": [
+              {
+                "title": "Transformer Architecture",
+                "explanation": "Transformer architecture is a neural network architecture that relies on self-attention mechanisms to weigh the importance of different parts of the input sequence. Unlike recurrent neural networks (RNNs), transformers can process the entire input sequence in parallel, which significantly speeds up training. The main components include the encoder and decoder layers, multi-head attention, and feed-forward networks. This parallel processing capability makes transformers particularly effective for handling long sequences of data, such as text, and forms the basis for many modern LLMs."
+              },
+              {
+                "title": "Attention Mechanisms",
+                "explanation": "Attention mechanisms are a crucial component of transformer models, allowing the model to focus on the most relevant parts of the input sequence when making predictions. Specifically, self-attention allows each word in the input to attend to all other words, capturing dependencies and relationships between them. This is achieved by calculating attention weights that indicate the importance of each word relative to the others. These weights are then used to create a weighted sum of the input embeddings, which is used in subsequent layers. Attention mechanisms enable the model to understand context and relationships between words, improving performance on tasks such as machine translation, text summarization, and question answering."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from transformers import pipeline\n\ngenerator = pipeline('text-generation', model='gpt2')\n\ntext = generator(\n    \"The quick brown fox\",\n    max_length=30,\n    num_return_sequences=2,\n)",
+                "explanation": "This code snippet uses the Hugging Face Transformers library to generate text using the GPT-2 model. It initializes a text generation pipeline, provides a starting prompt, and generates two sequences of text with a maximum length of 30 tokens."
+              }
+            ],
+            "personalizedTips": [
+              "Focus on understanding the conceptual underpinnings of LLMs rather than memorizing specific architectures.",
+              "Experiment with different prompts to observe how LLMs respond and refine your understanding of their behavior."
+            ]
+          }
+        },
+        {
+          "id": "module-1-2",
+          "title": "Working with OpenAI and Hugging Face APIs",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module covers the practical aspects of using OpenAI and Hugging Face APIs for interacting with LLMs. It includes authentication, making API calls, and handling responses.",
+            "keyConcepts": [
+              {
+                "title": "OpenAI API Authentication",
+                "explanation": "OpenAI API authentication requires obtaining an API key from the OpenAI platform. This key is used to authenticate your requests and track your usage. To authenticate, you typically set the API key as an environment variable or pass it directly in your code. Proper handling of API keys is crucial for security and to prevent unauthorized access to your OpenAI account. Always store your API key securely and avoid committing it to version control systems. Regularly review and rotate your API keys to minimize the risk of compromise."
+              },
+              {
+                "title": "Hugging Face Transformers",
+                "explanation": "Hugging Face Transformers is a Python library that provides pre-trained models and tools for various NLP tasks. It supports a wide range of models, including BERT, GPT, and T5. The library offers a simple and consistent API for loading models, tokenizing text, and performing inference. Hugging Face also provides a model hub where you can find and download pre-trained models for specific tasks. The library is designed to be modular and extensible, allowing you to easily customize models and training pipelines. Its integration with PyTorch and TensorFlow makes it a versatile tool for NLP research and development."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "import openai\n\nopenai.api_key = 'YOUR_API_KEY'\n\nresponse = openai.Completion.create(\n  engine=\"text-davinci-003\",\n  prompt=\"Write a tagline for an AI company\",\n  max_tokens=50\n)",
+                "explanation": "This code snippet demonstrates how to use the OpenAI API to generate text. It sets the API key, calls the `Completion.create` method with a prompt, and specifies the engine and maximum number of tokens. The response contains the generated text."
+              }
+            ],
+            "personalizedTips": [
+              "Familiarize yourself with the API documentation for both OpenAI and Hugging Face to understand the available parameters and options.",
+              "Practice handling API errors gracefully to ensure your applications are robust and resilient."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    },
+    {
+      "id": "chapter-2",
+      "title": "Prompt Engineering and RAG",
+      "modules": [
+        {
+          "id": "module-2-1",
+          "title": "Prompt Engineering Techniques",
+          "completed": false,
+          "duration": "2 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module focuses on prompt engineering techniques for eliciting desired responses from LLMs. It covers topics like few-shot learning, chain-of-thought prompting, and prompt optimization.",
+            "keyConcepts": [
+              {
+                "title": "Few-Shot Learning",
+                "explanation": "Few-shot learning is a technique where a model learns to perform a task with only a few examples. In the context of LLMs, this involves providing the model with a small number of input-output pairs in the prompt to guide its behavior. For example, you can provide a few examples of question-answer pairs to teach the model how to answer questions in a specific format. This technique allows the model to generalize to new examples without requiring extensive fine-tuning. Few-shot learning is particularly useful when labeled data is scarce or when you want to quickly adapt a model to a new task."
+              },
+              {
+                "title": "Chain-of-Thought Prompting",
+                "explanation": "Chain-of-thought prompting is a technique where you encourage the model to explain its reasoning process step-by-step before providing the final answer. This can improve the accuracy and transparency of the model's responses, especially for complex reasoning tasks. For example, you can prompt the model to first break down the problem into smaller steps, then explain how it arrived at each step, and finally provide the final answer. This technique helps the model to think more clearly and avoid making simple errors. Chain-of-thought prompting is particularly effective for tasks that require logical reasoning, such as arithmetic, problem-solving, and decision-making."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "import openai\n\nopenai.api_key = 'YOUR_API_KEY'\n\nprompt = \"\"\"Translate English to French:\n\nEnglish: Hello, how are you?\nFrench: Bonjour, comment allez-vous?\n\nEnglish: What is your name?\nFrench: Quel est votre nom?\n\nEnglish: Good morning\nFrench:\"\"\"\n\nresponse = openai.Completion.create(\n  engine=\"text-davinci-003\",\n  prompt=prompt,\n  max_tokens=50\n)",
+                "explanation": "This code snippet demonstrates few-shot learning by providing the model with a few examples of English-French translations in the prompt. The model is then asked to translate a new English phrase based on the provided examples."
+              }
+            ],
+            "personalizedTips": [
+              "Experiment with different prompt structures and wording to see how they affect the model's responses.",
+              "Use clear and concise language in your prompts to avoid confusing the model."
+            ]
+          }
+        },
+        {
+          "id": "module-2-2",
+          "title": "Retrieval-Augmented Generation (RAG)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Advanced",
+          "content": {
+            "summary": "This module introduces Retrieval-Augmented Generation (RAG), a technique for improving the accuracy and relevance of LLM responses by grounding them in external knowledge sources. It covers topics like vector databases, embedding models, and information retrieval.",
+            "keyConcepts": [
+              {
+                "title": "Vector Databases",
+                "explanation": "Vector databases are specialized databases designed to store and efficiently query high-dimensional vector embeddings. These databases are optimized for similarity search, allowing you to quickly find the vectors that are most similar to a given query vector. In the context of RAG, vector databases are used to store embeddings of documents or knowledge snippets, which are then retrieved based on the similarity to the user's query. Popular vector databases include Pinecone, FAISS, and Weaviate. These databases provide indexing and querying capabilities that are essential for building efficient and scalable RAG systems. They often support approximate nearest neighbor (ANN) search algorithms, which provide a good balance between speed and accuracy."
+              },
+              {
+                "title": "Embedding Models",
+                "explanation": "Embedding models are neural networks that map text or other types of data into high-dimensional vector spaces. These vector embeddings capture the semantic meaning of the input data, allowing you to perform similarity comparisons and other downstream tasks. In the context of RAG, embedding models are used to create vector representations of both the user's query and the documents in the knowledge base. Common embedding models include Sentence Transformers, OpenAI embeddings, and GloVe. The choice of embedding model depends on the specific application and the type of data being processed. It is important to choose a model that is well-suited to the task and that provides high-quality embeddings."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from langchain.embeddings.openai import OpenAIEmbeddings\nfrom langchain.vectorstores import FAISS\nfrom langchain.document_loaders import TextLoader\n\nloader = TextLoader(\"state_of_the_union.txt\")\ndocuments = loader.load()\nembeddings = OpenAIEmbeddings()\ndb = FAISS.from_documents(documents, embeddings)",
+                "explanation": "This code snippet demonstrates how to use Langchain to create a vector database from a text file. It loads the text file, creates embeddings using OpenAIEmbeddings, and stores the embeddings in a FAISS index."
+              }
+            ],
+            "personalizedTips": [
+              "Experiment with different vector databases and embedding models to find the best combination for your application.",
+              "Optimize your information retrieval strategy to ensure that the most relevant documents are retrieved for each query."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    }
+  ],
+  "overallProgress": 0,
+  "resumeMatchScore": 75,
+  "strengths": [
+    "Python programming skills",
+    "Experience with Generative AI and LLMs",
+    "Project experience with web applications (React, FastAPI)",
+    "Hands-on experience with AI model training and fine-tuning"
+  ],
+  "weakAreas": [
+    "Experience deploying AI models on AWS/GCP/Azure",
+    "Knowledge of Prompt Engineering and Retrieval-Augmented Generation (RAG)",
+    "Fine-tuning open-source AI models",
+    "Experience with chatbot/GenAI UI tools (Streamlit, React)",
+    "Basic knowledge of MLOps and model lifecycle"
+  ],
+  "timeEstimate": "11 hours",
+  "interviewQuestions": [
+    {
+      "id": "q1",
+      "question": "Explain the transformer architecture and its advantages over recurrent neural networks.",
+      "difficulty": "Medium",
+      "category": "technical",
+      "hints": [
+        "Focus on self-attention mechanisms.",
+        "Discuss parallel processing capabilities."
+      ],
+      "sampleAnswer": "The transformer architecture is a neural network architecture that relies on self-attention mechanisms to weigh the importance of different parts of the input sequence. Unlike recurrent neural networks (RNNs), transformers can process the entire input sequence in parallel, which significantly speeds up training. The main components include the encoder and decoder layers, multi-head attention, and feed-forward networks. This parallel processing capability makes transformers particularly effective for handling long sequences of data, such as text, and forms the basis for many modern LLMs."
+    },
+    {
+      "id": "q2",
+      "question": "Describe your experience with OpenAI APIs and Hugging Face Transformers.",
+      "difficulty": "Medium",
+      "category": "technical",
+      "hints": [
+        "Mention specific projects or tasks where you used these APIs.",
+        "Discuss any challenges you faced and how you overcame them."
+      ],
+      "sampleAnswer": "I have hands-on experience with OpenAI APIs and Hugging Face Transformers. I've used OpenAI's text-davinci-003 model for text generation and completion tasks. With Hugging Face Transformers, I've worked with models like GPT-2 and BERT for tasks such as text classification and question answering. One challenge I faced was optimizing the prompt to get the desired output from the model. I overcame this by experimenting with different prompt engineering techniques and fine-tuning the prompt based on the model's responses."
+    },
+    {
+      "id": "q3",
+      "question": "Explain the concept of Retrieval-Augmented Generation (RAG) and its benefits.",
+      "difficulty": "Hard",
+      "category": "technical",
+      "hints": [
+        "Discuss the role of vector databases and embedding models.",
+        "Explain how RAG improves the accuracy and relevance of LLM responses."
+      ],
+      "sampleAnswer": "Retrieval-Augmented Generation (RAG) is a technique for improving the accuracy and relevance of LLM responses by grounding them in external knowledge sources. It involves retrieving relevant documents from a vector database based on the user's query and then using those documents to augment the LLM's generation process. The benefits of RAG include improved accuracy, reduced hallucination, and the ability to access up-to-date information. It requires vector databases to store the embeddings of the knowledge base and embedding models to create vector representations of both the user's query and the documents."
+    },
+    {
+      "id": "q4",
+      "question": "Tell me about a time you had to learn a new technology quickly. How did you approach it?",
+      "difficulty": "Medium",
+      "category": "behavioral",
+      "hints": [
+        "Focus on your learning process.",
+        "Highlight your resourcefulness and adaptability."
+      ],
+      "sampleAnswer": "In my internship at Viswamai, I needed to quickly learn about specific LLM fine-tuning techniques to improve the performance of a generative AI model. I started by researching the fundamentals through online courses and documentation. Then, I focused on practical application by experimenting with code examples and tutorials. I also sought guidance from senior engineers, asking clarifying questions. Within a week, I was able to contribute to the project by successfully implementing the fine-tuning techniques and improving the model's output quality."
+    }
+  ]
+}
+```
+2025-11-23 08:05:42,897 - main - INFO - Successfully generated learning path
+2025-11-23 08:05:42,898 - main - INFO - Threshold scores to add: {'skillScore': 75.0, 'experienceScore': 80.0, 'responsibilityScore': 70.0, 'domainScore': 65.0, 'softSkillScore': 85.0, 'thresholdScore': 74.75}
+2025-11-23 08:05:42,898 - main - INFO - Final result thresholdScore: 74.75
+2025-11-23 08:05:42,898 - main - INFO - All threshold-related scores in result: thresholdScore=74.75, skillScore=75.0
+2025-11-23 08:05:42,898 - main - INFO - Successfully prepared response with all required fields
+2025-11-23 08:05:42,898 - main - INFO - Response includes thresholdScore: 74.75
+2025-11-23 08:05:42,899 - main - INFO - Response includes 2 chapters
+2025-11-23 08:05:42,899 - main - INFO - Response keys: ['chapters', 'overallProgress', 'resumeMatchScore', 'strengths', 'weakAreas', 'timeEstimate', 'interviewQuestions', 'thresholdScore', 'skillScore', 'experienceScore', 'responsibilityScore', 'domainScore', 'softSkillScore']
+2025-11-23 08:06:52,075 - main - INFO - Generating final exam questions...
+2025-11-23 08:07:03,403 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "exam_id": "exam-22f58d99",
+  "title": "Final Assessment Exam",
+  "total_questions": 10,
+  "total_points": 27,
+  "time_limit_minutes": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which neural network architecture forms the basis of Large Language Models (LLMs) by utilizing self-attention mechanisms?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: Recurrent Neural Network (RNN)",
+        "Option B: Convolutional Neural Network (CNN)",
+        "Option C: Transformer Architecture",
+        "Option D: Generative Adversarial Network (GAN)"
+      ],
+      "correct_answer": "Option C",
+      "points": 3,
+      "explanation": "Transformer architecture, as discussed in Module 1, is the core architecture used in LLMs, relying on self-attention mechanisms."
+    },
+    {
+      "id": "q2",
+      "question": "What is the primary function of attention mechanisms within the Transformer architecture, as covered in Module 1?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To reduce the computational cost of the model.",
+        "Option B: To weigh the importance of different parts of the input sequence.",
+        "Option C: To prevent overfitting during training.",
+        "Option D: To generate new and original text."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Attention mechanisms, as explained in Module 1, allow the model to focus on the most relevant parts of the input sequence when making predictions."
+    },
+    {
+      "id": "q3",
+      "question": "According to Module 2, how is OpenAI API authentication typically performed?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Technical",
+      "options": [
+        "Option A: By providing a username and password.",
+        "Option B: By setting the API key as an environment variable or directly in the code.",
+        "Option C: By using OAuth 2.0 protocol.",
+        "Option D: By installing a specific authentication package."
+      ],
+      "correct_answer": "Option B",
+      "points": 2,
+      "explanation": "Module 2 describes that OpenAI API authentication requires obtaining an API key and setting it as an environment variable or directly in the code."
+    },
+    {
+      "id": "q4",
+      "question": "Based on the Hugging Face Transformers library example in Module 1, what is the purpose of the 'pipeline' function?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Practical Application",
+      "options": [
+        "Option A: To train a new language model.",
+        "Option B: To load and use a pre-trained model for a specific NLP task.",
+        "Option C: To create a vector database.",
+        "Option D: To fine-tune an existing model on a new dataset."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "The 'pipeline' function in Hugging Face Transformers, as shown in Module 1, simplifies the process of loading and using pre-trained models for tasks like text generation."
+    },
+    {
+      "id": "q5",
+      "question": "In the context of LLMs, what is 'few-shot learning' as described in Module 3?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: Training a model with a massive dataset.",
+        "Option B: Training a model with limited computational resources.",
+        "Option C: Providing the model with a small number of examples to learn a task.",
+        "Option D: Training a model using only synthetic data."
+      ],
+      "correct_answer": "Option C",
+      "points": 3,
+      "explanation": "Few-shot learning, as defined in Module 3, is a technique where a model learns to perform a task with only a few examples."
+    },
+    {
+      "id": "q6",
+      "question": "What is the main benefit of using 'chain-of-thought prompting' as described in Module 3?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To reduce the length of the prompt.",
+        "Option B: To improve the model's reasoning and transparency.",
+        "Option C: To speed up the model's response time.",
+        "Option D: To decrease the cost of API calls."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Chain-of-thought prompting, according to Module 3, encourages the model to explain its reasoning, which can improve accuracy and transparency."
+    },
+    {
+      "id": "q7",
+      "question": "According to Module 4, what is the purpose of a vector database in the context of Retrieval-Augmented Generation (RAG)?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To store and manage raw text data.",
+        "Option B: To store and efficiently query high-dimensional vector embeddings.",
+        "Option C: To train embedding models.",
+        "Option D: To fine-tune language models."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 4 explains that vector databases are designed to store and efficiently query high-dimensional vector embeddings for similarity search."
+    },
+    {
+      "id": "q8",
+      "question": "Based on the code example in Module 4, what does the `OpenAIEmbeddings` class from the `langchain` library do?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Practical Application",
+      "options": [
+        "Option A: Loads text documents from a file.",
+        "Option B: Creates vector embeddings from text using OpenAI's API.",
+        "Option C: Performs similarity search in a vector database.",
+        "Option D: Fine-tunes a language model."
+      ],
+      "correct_answer": "Option B",
+      "points": 2,
+      "explanation": "The `OpenAIEmbeddings` class, as shown in Module 4, is used to create vector embeddings from text using OpenAI's embedding models."
+    },
+    {
+      "id": "q9",
+      "question": "According to the tips provided in Module 1, what is a good way to improve your understanding of how LLMs work?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Conceptual",
+      "options": [
+        "Option A: Memorizing the specific architectures of different LLMs.",
+        "Option B: Experimenting with different prompts to observe how LLMs respond.",
+        "Option C: Reading research papers on the mathematical foundations of transformers.",
+        "Option D: Focusing on optimizing the inference speed of LLMs."
+      ],
+      "correct_answer": "Option B",
+      "points": 1,
+      "explanation": "Module 1 suggests experimenting with different prompts to better understand LLM behavior."
+    },
+    {
+      "id": "q10",
+      "question": "Based on the tips in Module 2, what is a crucial practice when working with APIs like OpenAI and Hugging Face?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Conceptual",
+      "options": [
+        "Option A: Ignoring API documentation to save time.",
+        "Option B: Memorizing all the available API parameters.",
+        "Option C: Handling API errors gracefully to ensure application robustness.",
+        "Option D: Avoiding the use of API keys for security reasons."
+      ],
+      "correct_answer": "Option C",
+      "points": 2,
+      "explanation": "Module 2 emphasizes the importance of handling API errors gracefully to ensure application stability."
+    }
+  ]
+}
+2025-11-23 08:07:03,405 - main - INFO - Generated exam with 10 questions
+2025-11-23 08:10:39,170 - main - INFO - Grading exam exam-22f58d99 with 10 answers
+2025-11-23 08:10:44,718 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "exam_id": "exam-22f58d99",
+  "total_score": 45,
+  "max_score": 50,
+  "percentage": 90,
+  "grade": "A",
+  "results": [
+    {
+      "question_id": "q1",
+      "score": 5,
+      "max_points": 5,
+      "is_correct": true,
+      "feedback": "Correct! The Transformer Architecture is indeed the foundation for many modern LLMs."
+    },
+    {
+      "question_id": "q2",
+      "score": 5,
+      "max_points": 5,
+      "is_correct": true,
+      "feedback": "Correct! Attention mechanisms are crucial for weighing the importance of different input parts."
+    },
+    {
+      "question_id": "q3",
+      "score": 5,
+      "max_points": 5,
+      "is_correct": true,
+      "feedback": "Correct! Setting the API key as an environment variable is a best practice for security."
+    },
+    {
+      "question_id": "q4",
+      "score": 5,
+      "max_points": 5,
+      "is_correct": true,
+      "feedback": "Correct! Hugging Face Transformers library is widely used for loading and using pre-trained models."
+    },
+    {
+      "question_id": "q5",
+      "score": 5,
+      "max_points": 5,
+      "is_correct": true,
+      "feedback": "Correct! Few-shot learning is a powerful technique for adapting LLMs to new tasks."
+    },
+    {
+      "question_id": "q6",
+      "score": 5,
+      "max_points": 5,
+      "is_correct": true,
+      "feedback": "Correct! Prompt engineering techniques like chain-of-thought improve reasoning and transparency."
+    },
+    {
+      "question_id": "q7",
+      "score": 5,
+      "max_points": 5,
+      "is_correct": true,
+      "feedback": "Correct! Vector databases are essential for efficient similarity search with embeddings."
+    },
+    {
+      "question_id": "q8",
+      "score": 5,
+      "max_points": 5,
+      "is_correct": true,
+      "feedback": "Correct! OpenAI's API is commonly used for generating text embeddings."
+    },
+    {
+      "question_id": "q9",
+      "score": 5,
+      "max_points": 5,
+      "is_correct": true,
+      "feedback": "Correct! Prompt engineering involves experimenting with different prompts to understand LLM behavior."
+    },
+    {
+      "question_id": "q10",
+      "score": 0,
+      "max_points": 5,
+      "is_correct": false,
+      "feedback": "Incorrect. While handling API errors is important, the correct answer was about rate limiting and cost management. LLMs can be expensive, so managing usage is crucial.",
+      "correct_answer": "Option A: Implementing rate limiting and cost management strategies to avoid unexpected charges."
+    }
+  ],
+  "overall_feedback": "Excellent performance overall. You have a strong grasp of the core concepts related to Large Language Models. Pay closer attention to cost management strategies when working with LLMs.",
+  "strengths": [
+    "Understanding of Transformer Architecture",
+    "Knowledge of Attention Mechanisms",
+    "Familiarity with Hugging Face Transformers",
+    "Understanding of Few-shot Learning",
+    "Knowledge of Vector Databases",
+    "Prompt Engineering"
+  ],
+  "areas_for_improvement": [
+    "Cost Management with LLMs"
+  ]
+}
+2025-11-23 08:10:44,722 - main - INFO - User passed exam with 90%. Issuing NFT certificate...
+2025-11-23 08:10:44,826 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.pinata.cloud:443
+2025-11-23 08:10:46,929 - urllib3.connectionpool - DEBUG - https://api.pinata.cloud:443 "POST /pinning/pinJSONToIPFS HTTP/1.1" 401 143
+2025-11-23 08:10:46,931 - main - ERROR - Pinata API error: 401 - {"error":{"reason":"INVALID_API_KEYS","details":"Invalid API key provided abce61c00581d6d0ba2be9c2ad62ad7dd1047701e4e5abb32a37627692b09533, "}}
+2025-11-23 08:10:46,932 - main - ERROR - Error uploading to Pinata: 500: Failed to upload to IPFS: {"error":{"reason":"INVALID_API_KEYS","details":"Invalid API key provided abce61c00581d6d0ba2be9c2ad62ad7dd1047701e4e5abb32a37627692b09533, "}}
+2025-11-23 08:10:46,932 - main - ERROR - Error issuing certificate: 500: Error uploading to IPFS: 500: Failed to upload to IPFS: {"error":{"reason":"INVALID_API_KEYS","details":"Invalid API key provided abce61c00581d6d0ba2be9c2ad62ad7dd1047701e4e5abb32a37627692b09533, "}}
+2025-11-23 08:10:46,936 - main - INFO - Graded exam exam-22f58d99: 90%
+2025-11-23 08:14:09,634 - main - INFO - Generating final exam questions...
+2025-11-23 08:14:21,659 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "exam_id": "exam-3f1d3967",
+  "title": "Final Assessment Exam",
+  "total_questions": 10,
+  "total_points": 30,
+  "time_limit_minutes": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which neural network architecture relies on self-attention mechanisms to weigh the importance of different parts of the input sequence, as discussed in Module 1?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: Recurrent Neural Network (RNN)",
+        "Option B: Convolutional Neural Network (CNN)",
+        "Option C: Transformer Architecture",
+        "Option D: Generative Adversarial Network (GAN)"
+      ],
+      "correct_answer": "Option C",
+      "points": 3,
+      "explanation": "The Transformer Architecture, as covered in Module 1, uses self-attention mechanisms to weigh the importance of different parts of the input sequence."
+    },
+    {
+      "id": "q2",
+      "question": "According to Module 2, how is OpenAI API authentication typically handled?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Technical",
+      "options": [
+        "Option A: By directly embedding credentials in the code.",
+        "Option B: By obtaining an API key from the OpenAI platform and setting it as an environment variable or directly in the code.",
+        "Option C: By using OAuth 2.0 without an API key.",
+        "Option D: Through a hardware security module (HSM)."
+      ],
+      "correct_answer": "Option B",
+      "points": 2,
+      "explanation": "Module 2 explains that OpenAI API authentication requires obtaining an API key from the OpenAI platform."
+    },
+    {
+      "id": "q3",
+      "question": "In the context of LLMs, what is Few-Shot Learning, as discussed in Module 3?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: Training a model on a massive dataset.",
+        "Option B: Training a model with a small number of examples.",
+        "Option C: Fine-tuning a pre-trained model on a specific task.",
+        "Option D: A technique for reducing the size of a model."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 3 defines Few-Shot Learning as a technique where a model learns to perform a task with only a few examples."
+    },
+    {
+      "id": "q4",
+      "question": "What is the purpose of Vector Databases in Retrieval-Augmented Generation (RAG), according to Module 4?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To store raw text data.",
+        "Option B: To store and efficiently query high-dimensional vector embeddings for similarity search.",
+        "Option C: To manage API keys.",
+        "Option D: To perform sentiment analysis."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 4 states that Vector Databases are designed to store and efficiently query high-dimensional vector embeddings for similarity search."
+    },
+    {
+      "id": "q5",
+      "question": "According to Module 1, what is the primary function of Attention Mechanisms in Transformer models?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To increase the model's size.",
+        "Option B: To reduce computational complexity.",
+        "Option C: To focus on the most relevant parts of the input sequence when making predictions.",
+        "Option D: To generate random text."
+      ],
+      "correct_answer": "Option C",
+      "points": 3,
+      "explanation": "Attention mechanisms allow the model to focus on the most relevant parts of the input sequence when making predictions, as described in Module 1."
+    },
+    {
+      "id": "q6",
+      "question": "Based on the Python code example in Module 1 (from transformers import pipeline), what is the purpose of the 'text-generation' pipeline?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Practical Application",
+      "options": [
+        "Option A: To translate text from one language to another.",
+        "Option B: To generate text based on a given prompt.",
+        "Option C: To classify the sentiment of a given text.",
+        "Option D: To summarize a long document."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "The 'text-generation' pipeline, as shown in the code example in Module 1, is used to generate text based on a given prompt."
+    },
+    {
+      "id": "q7",
+      "question": "According to the code example in Module 2, what is the correct way to use the OpenAI API to create a text completion?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Practical Application",
+      "options": [
+        "Option A: openai.complete(engine='text-davinci-003', prompt='...')",
+        "Option B: openai.Completion.create(model='text-davinci-003', text='...')",
+        "Option C: openai.Completion.create(engine='text-davinci-003', prompt='...')",
+        "Option D: openai.create_text(engine='text-davinci-003', prompt='...') "
+      ],
+      "correct_answer": "Option C",
+      "points": 3,
+      "explanation": "The code example in Module 2 demonstrates using openai.Completion.create(engine='text-davinci-003', prompt='...') to create a text completion."
+    },
+    {
+      "id": "q8",
+      "question": "As described in Module 3, what is Chain-of-Thought Prompting?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: A technique to shorten the length of prompts.",
+        "Option B: A technique where you encourage the model to explain its reasoning process step-by-step before providing the final answer.",
+        "Option C: A method for generating random answers.",
+        "Option D: A way to directly give the model the answer."
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Chain-of-thought prompting, as explained in Module 3, encourages the model to explain its reasoning process step-by-step."
+    },
+    {
+      "id": "q9",
+      "question": "Based on Module 4, which of the following is NOT a typical component of a RAG system?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: A Large Language Model (LLM)",
+        "Option B: A Vector Database",
+        "Option C: An Embedding Model",
+        "Option D: A Code Compiler"
+      ],
+      "correct_answer": "Option D",
+      "points": 3,
+      "explanation": "RAG systems typically include an LLM, a vector database, and an embedding model, as described in Module 4. A code compiler is not a standard component."
+    },
+    {
+      "id": "q10",
+      "question": "According to the Tips provided in Module 1, what should you focus on when learning about LLMs?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Conceptual",
+      "options": [
+        "Option A: Memorizing specific architectures.",
+        "Option B: Understanding the conceptual underpinnings of LLMs.",
+        "Option C: Memorizing API keys.",
+        "Option D: Writing production-ready code immediately."
+      ],
+      "correct_answer": "Option B",
+      "points": 2,
+      "explanation": "Module 1 advises focusing on understanding the conceptual underpinnings of LLMs rather than memorizing specific architectures."
+    }
+  ]
+}
+2025-11-23 08:14:21,661 - main - INFO - Generated exam with 10 questions
+2025-11-23 08:16:03,290 - main - INFO - User logged in: vishnumaxpolla32@gmail.com
+2025-11-23 08:16:14,334 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 08:16:14,335 - python_multipart.multipart - DEBUG - Calling on_header_field with data[42:61]
+2025-11-23 08:16:14,338 - python_multipart.multipart - DEBUG - Calling on_header_value with data[63:126]
+2025-11-23 08:16:14,338 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:16:14,339 - python_multipart.multipart - DEBUG - Calling on_header_field with data[128:140]
+2025-11-23 08:16:14,340 - python_multipart.multipart - DEBUG - Calling on_header_value with data[142:157]
+2025-11-23 08:16:14,340 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:16:14,340 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 08:16:14,344 - python_multipart.multipart - DEBUG - Calling on_part_data with data[161:212992]
+2025-11-23 08:16:14,348 - python_multipart.multipart - DEBUG - Calling on_part_data with data[0:16280]
+2025-11-23 08:16:14,349 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 08:16:14,349 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 08:16:14,350 - python_multipart.multipart - DEBUG - Calling on_header_field with data[16324:16343]
+2025-11-23 08:16:14,350 - python_multipart.multipart - DEBUG - Calling on_header_value with data[16345:16378]
+2025-11-23 08:16:14,351 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:16:14,351 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 08:16:14,351 - python_multipart.multipart - DEBUG - Calling on_part_data with data[16382:19465]
+2025-11-23 08:16:14,351 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 08:16:14,352 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 08:16:14,352 - python_multipart.multipart - DEBUG - Calling on_header_field with data[19509:19528]
+2025-11-23 08:16:14,352 - python_multipart.multipart - DEBUG - Calling on_header_value with data[19530:19564]
+2025-11-23 08:16:14,353 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:16:14,353 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 08:16:14,353 - python_multipart.multipart - DEBUG - Calling on_part_data with data[19568:19576]
+2025-11-23 08:16:14,353 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 08:16:14,353 - python_multipart.multipart - DEBUG - Calling on_part_begin with no data
+2025-11-23 08:16:14,354 - python_multipart.multipart - DEBUG - Calling on_header_field with data[19620:19639]
+2025-11-23 08:16:14,354 - python_multipart.multipart - DEBUG - Calling on_header_value with data[19641:19673]
+2025-11-23 08:16:14,354 - python_multipart.multipart - DEBUG - Calling on_header_end with no data
+2025-11-23 08:16:14,354 - python_multipart.multipart - DEBUG - Calling on_headers_finished with no data
+2025-11-23 08:16:14,355 - python_multipart.multipart - DEBUG - Calling on_part_data with data[19677:19687]
+2025-11-23 08:16:14,355 - python_multipart.multipart - DEBUG - Calling on_part_end with no data
+2025-11-23 08:16:14,355 - python_multipart.multipart - DEBUG - Calling on_end with no data
+2025-11-23 08:16:14,368 - main - INFO - Received upload request for file: Vivek_Goud_Adula_Profile.pdf
+2025-11-23 08:16:14,369 - main - INFO - Extracting text from uploaded file...
+2025-11-23 08:16:14,683 - main - INFO - Calculating threshold score...
+2025-11-23 08:16:14,683 - main - INFO - Calculating threshold score...
+2025-11-23 08:16:14,684 - main - DEBUG - Sending request to Gemini for threshold score calculation...
+2025-11-23 08:16:15,980 - main - INFO - Raw Gemini threshold score response: ```json
+{
+    "skillScore": 75,
+    "experienceScore": 80,
+    "responsibilityScore": 70,
+    "domainScore": 65,
+    "softSkillScore": 85
+}
+```...
+2025-11-23 08:16:15,980 - main - DEBUG - Cleaned AI response for JSON parsing: {
+    "skillScore": 75,
+    "experienceScore": 80,
+    "responsibilityScore": 70,
+    "domainScore": 65,
+    "softSkillScore": 85
+}
+2025-11-23 08:16:15,981 - main - INFO - Parsed scores data: {'skillScore': 75, 'experienceScore': 80, 'responsibilityScore': 70, 'domainScore': 65, 'softSkillScore': 85}
+2025-11-23 08:16:15,981 - main - INFO - Calculated threshold score: 74.75
+2025-11-23 08:16:15,981 - main - DEBUG - Individual scores: {'skillScore': 75.0, 'experienceScore': 80.0, 'responsibilityScore': 70.0, 'domainScore': 65.0, 'softSkillScore': 85.0, 'thresholdScore': 74.75}
+2025-11-23 08:16:15,982 - main - INFO - Threshold scores calculated: {'skillScore': 75.0, 'experienceScore': 80.0, 'responsibilityScore': 70.0, 'domainScore': 65.0, 'softSkillScore': 85.0, 'thresholdScore': 74.75}
+2025-11-23 08:16:15,982 - main - INFO - Generating learning path...
+2025-11-23 08:16:15,983 - main - INFO - Starting learning path generation...
+2025-11-23 08:16:15,983 - main - DEBUG - Resume text (first 500 chars): VIVEK GOUD ADULA  
+Hyderabad  • adulavivekgoud @gmail .com • +91-9381118626  • LinkedIn  • GitHub  
+PROFESSIONAL  SUMMARY  
+A passionate and hardworking coding enthusiast with a strong commitment to learning and problem -solving. My strengths 
+in logical thinking, adaptability, and teamwork enable me to excel in collaborative environments. Highly disciplined and 
+detail -oriented, I quickly grasp new technologies and concepts, making me a valuable contributor in any coding 
+environment . With a ...
+2025-11-23 08:16:15,983 - main - DEBUG - Job Description (first 500 chars): Artificial Intelligence/AI Developer
+Dimakh Consultants
+2.421 Reviews
+Company Logo
+2 - 5 years
+Not Disclosed
+Pune
+Send me jobs like this
+Posted: 3+ weeks ago
+Openings: 1
+Applicants: 100+
+Save
+Apply on company site
+Company Logo
+Artificial Intelligence/AI Developer
+Dimakh Consultants
+2.421 Reviews
+Send me jobs like thisApply on company site
+Job highlights
+Certifications in AI / ML,Deep Learning,or Generative AI (preferred). Technical Skills: . Strong programming skills in Python...
+2025-11-23 08:16:15,984 - main - DEBUG - Days until interview: 7
+2025-11-23 08:16:15,985 - main - INFO - Sending request to Gemini API...
+2025-11-23 08:16:38,968 - main - INFO - Received response from Gemini API in 22.98 seconds
+2025-11-23 08:16:38,968 - main - DEBUG - Raw AI response (first 1000 chars): ```json
+{
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Generative AI Fundamentals and LLMs",
+      "modules": [
+        {
+          "id": "module-1",
+          "title": "Introduction to Large Language Models (LLMs)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module introduces the core concepts of Large Language Models (LLMs), their architecture, and how they are used in generative AI applications. It covers the different types of LLMs and their strengths and weaknesses.",
+            "keyConcepts": [
+              {
+                "title": "LLM Architecture",
+                "explanation": "Large Language Models (LLMs) are typically built upon the Transformer architecture, which utilizes self-attention mechanisms to weigh the importance of different parts of the input sequence. This architecture allows LLMs to capture long-range dependencies and contextual...
+2025-11-23 08:16:38,969 - main - DEBUG - Raw AI response length: 19379
+2025-11-23 08:16:38,970 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Generative AI Fundamentals and LLMs",
+      "modules": [
+        {
+          "id": "module-1",
+          "title": "Introduction to Large Language Models (LLMs)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module introduces the core concepts of Large Language Models (LLMs), their architecture, and how they are used in generative AI applications. It covers the different types of LLMs and their strengths and weaknesses.",
+            "keyConcepts": [
+              {
+                "title": "LLM Architecture",
+                "explanation": "Large Language Models (LLMs) are typically built upon the Transformer architecture, which utilizes self-attention mechanisms to weigh the importance of different parts of the input sequence. This architecture allows LLMs to capture long-range dependencies and contextual information effectively. Key components include embedding layers, attention layers, feed-forward networks, and normalization layers. The Transformer architecture enables parallel processing of input sequences, making it more efficient compared to recurrent neural networks (RNNs) for handling long sequences. Understanding the Transformer architecture is crucial for comprehending how LLMs process and generate text, and for optimizing their performance in various applications."
+              },
+              {
+                "title": "Tokenization",
+                "explanation": "Tokenization is the process of breaking down text into smaller units called tokens, which are then used as input to the LLM. These tokens can be words, subwords, or characters, depending on the tokenization method used. Common tokenization techniques include WordPiece, Byte-Pair Encoding (BPE), and SentencePiece. The choice of tokenization method can significantly impact the performance of the LLM, as it affects the vocabulary size and the ability to handle rare words. Effective tokenization ensures that the LLM can process text efficiently and accurately, capturing the nuances of language and generating coherent and contextually relevant outputs. It is a fundamental step in preparing text data for use with LLMs."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from transformers import pipeline\n\ngenerator = pipeline('text-generation', model='gpt2')\n\nresults = generator('The quick brown fox', max_length=30, num_return_sequences=5)\n\nprint(results)",
+                "explanation": "This code snippet uses the `transformers` library to generate text using the GPT-2 model. It initializes a `text-generation` pipeline, provides an initial prompt, and generates multiple sequences of text based on that prompt. The `max_length` parameter controls the length of the generated text, and `num_return_sequences` specifies the number of text sequences to generate. This example demonstrates how to use a pre-trained LLM for basic text generation tasks."
+              }
+            ],
+            "personalizedTips": [
+              "Focus on understanding the Transformer architecture and its key components.",
+              "Experiment with different tokenization techniques to see how they affect LLM performance."
+            ]
+          }
+        },
+        {
+          "id": "module-2",
+          "title": "Prompt Engineering and Fine-Tuning",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module covers the art and science of prompt engineering, which involves crafting effective prompts to guide LLMs towards desired outputs. It also delves into fine-tuning techniques, allowing you to adapt pre-trained LLMs to specific tasks and datasets.",
+            "keyConcepts": [
+              {
+                "title": "Prompt Engineering Techniques",
+                "explanation": "Prompt engineering involves designing effective prompts to elicit desired responses from LLMs. Key techniques include using clear and specific instructions, providing context and examples, and utilizing few-shot learning. Different prompt formats, such as question-answering, instruction-following, and code generation, can be used depending on the task. Iterative prompt refinement is essential to optimize the performance of the LLM. Prompt engineering is crucial for controlling the behavior of LLMs and ensuring they generate accurate, relevant, and coherent outputs. Mastering prompt engineering techniques is essential for leveraging the full potential of LLMs in various applications."
+              },
+              {
+                "title": "Fine-Tuning LLMs",
+                "explanation": "Fine-tuning is the process of adapting a pre-trained LLM to a specific task or dataset by training it on a smaller, task-specific dataset. This allows the LLM to learn the nuances of the task and improve its performance compared to zero-shot or few-shot learning. Fine-tuning involves updating the weights of the LLM using techniques like backpropagation and gradient descent. Careful selection of the fine-tuning dataset and hyperparameters is crucial for achieving optimal results. Fine-tuning can significantly enhance the accuracy and relevance of LLM outputs for specific use cases, making it a powerful technique for customizing LLMs to meet specific needs."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments\n\nmodel_name = 'gpt2'\nmodel = AutoModelForCausalLM.from_pretrained(model_name)\ntokenizer = AutoTokenizer.from_pretrained(model_name)\n\ndef tokenize_function(examples):\n    return tokenizer(examples['text'], truncation=True, padding='max_length')\n\ntokenized_datasets = dataset.map(tokenize_function, batched=True)\n\ntraining_args = TrainingArguments(output_dir='training_output', evaluation_strategy='epoch')\n\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=tokenized_datasets['train'],\n    eval_dataset=tokenized_datasets['test'],\n    tokenizer=tokenizer\n)\n\ntrainer.train()",
+                "explanation": "This code snippet demonstrates how to fine-tune a GPT-2 model using the `transformers` library. It loads a pre-trained GPT-2 model and tokenizer, tokenizes a dataset, defines training arguments, and initializes a `Trainer` object. The `Trainer` handles the training loop, including forward and backward passes, gradient updates, and evaluation. The `training_args` specify the training parameters, such as the output directory and evaluation strategy. This example illustrates the basic steps involved in fine-tuning an LLM for a specific task."
+              }
+            ],
+            "personalizedTips": [
+              "Practice crafting different types of prompts for various tasks.",
+              "Experiment with different fine-tuning hyperparameters to optimize performance."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    },
+    {
+      "id": "chapter-2",
+      "title": "AI Application Development and Integration",
+      "modules": [
+        {
+          "id": "module-3",
+          "title": "Building AI Applications with LangChain",
+          "completed": false,
+          "duration": "4 hours",
+          "difficulty": "Advanced",
+          "content": {
+            "summary": "This module focuses on using LangChain to build complex AI applications, including chatbots, Q&A systems, and document summarization tools. It covers the key components of LangChain and how to use them effectively.",
+            "keyConcepts": [
+              {
+                "title": "LangChain Components",
+                "explanation": "LangChain provides a modular framework for building LLM-powered applications. Key components include models (LLMs and Chat Models), prompts (templates and examples), chains (sequences of calls), indexes (for data retrieval), and agents (for decision-making). These components can be combined and customized to create complex workflows. Understanding the purpose and functionality of each component is essential for building effective LangChain applications. LangChain simplifies the process of integrating LLMs with other tools and data sources, enabling developers to create powerful and versatile AI solutions. The library also offers a standard interface for many tools, such as vector databases."
+              },
+              {
+                "title": "Retrieval-Augmented Generation (RAG)",
+                "explanation": "Retrieval-Augmented Generation (RAG) is a technique that combines information retrieval with LLM generation to improve the accuracy and relevance of generated outputs. RAG involves retrieving relevant documents or passages from a knowledge base and using them as context for the LLM. This allows the LLM to generate more informed and accurate responses, especially when dealing with complex or domain-specific questions. RAG can be implemented using vector databases, semantic search, and other information retrieval techniques. RAG is a powerful approach for building AI applications that require access to external knowledge sources. The technique enables LLMs to provide more accurate and contextually relevant answers."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from langchain.llms import OpenAI\nfrom langchain.chains import RetrievalQA\nfrom langchain.document_loaders import TextLoader\nfrom langchain.indexes import VectorstoreIndexCreator\n\nloader = TextLoader('state_of_the_union.txt')\ndocument = loader.load()\nindex = VectorstoreIndexCreator().from_documents(document)\n\nchain = RetrievalQA.from_chain_type(llm=OpenAI(), chain_type='stuff', retriever=index.vectorstore.as_retriever(), input_key='question')\n\nquery = 'What did the president say about Ketanji Brown Jackson?'\nprint(chain.run(query))",
+                "explanation": "This code snippet demonstrates how to use LangChain to build a Q&A system using Retrieval-Augmented Generation (RAG). It loads a document, creates a vector index, initializes a `RetrievalQA` chain, and runs a query against the chain. The `RetrievalQA` chain retrieves relevant passages from the document and uses them as context for the LLM to generate an answer. This example illustrates the basic steps involved in building a RAG-based Q&A system with LangChain."
+              }
+            ],
+            "personalizedTips": [
+              "Explore the different types of chains available in LangChain.",
+              "Experiment with different vector databases and embedding models to optimize RAG performance."
+            ]
+          }
+        },
+        {
+          "id": "module-4",
+          "title": "Vector Databases and Semantic Search",
+          "completed": false,
+          "duration": "4 hours",
+          "difficulty": "Advanced",
+          "content": {
+            "summary": "This module explores the use of vector databases for storing and querying embeddings, enabling efficient semantic search. It covers popular vector databases like Pinecone, FAISS, and Weaviate, and how to integrate them into AI applications.",
+            "keyConcepts": [
+              {
+                "title": "Vector Database Fundamentals",
+                "explanation": "Vector databases are specialized databases designed for storing and querying vector embeddings. Vector embeddings are numerical representations of data, such as text, images, or audio, that capture their semantic meaning. Vector databases use efficient indexing techniques to enable fast similarity search, allowing you to find the most relevant vectors based on a query vector. Key features of vector databases include scalability, low latency, and support for various distance metrics. Understanding the principles of vector databases is crucial for building AI applications that require semantic search and similarity matching. Vector databases are essential for RAG implementations."
+              },
+              {
+                "title": "Semantic Search Techniques",
+                "explanation": "Semantic search is a search technique that focuses on understanding the meaning and context of search queries, rather than simply matching keywords. Semantic search uses vector embeddings to represent the meaning of queries and documents, allowing it to find relevant results even if they don't contain the exact keywords. Techniques for semantic search include cosine similarity, dot product, and Euclidean distance. Semantic search can significantly improve the accuracy and relevance of search results compared to traditional keyword-based search. Semantic search is widely used in AI applications such as Q&A systems, recommendation engines, and information retrieval systems. The goal is to find documents that are semantically similar to the query."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "import pinecone\n\npinecone.init(api_key='YOUR_API_KEY', environment='YOUR_ENVIRONMENT')\n\nindex_name = 'my-index'\n\nif index_name not in pinecone.list_indexes():\n    pinecone.create_index(index_name, dimension=1536, metric='cosine')\n\nindex = pinecone.Index(index_name)\n\nvectors = [([1.0] * 1536, {'genre': 'documentary'}), ([0.5] * 1536, {'genre': 'fiction'})]\n\nindex.upsert(vectors=vectors)\n\nquery_vector = [0.8] * 1536\n\nresults = index.query(vector=query_vector, top_k=2)\n\nprint(results)",
+                "explanation": "This code snippet demonstrates how to use the Pinecone vector database to store and query vector embeddings. It initializes the Pinecone client, creates an index, upserts vectors into the index, and performs a similarity search using a query vector. The `dimension` parameter specifies the dimensionality of the vectors, and the `metric` parameter specifies the distance metric to use for similarity search. This example illustrates the basic steps involved in using a vector database for semantic search."
+              }
+            ],
+            "personalizedTips": [
+              "Compare the performance of different vector databases for your specific use case.",
+              "Experiment with different distance metrics to optimize semantic search accuracy."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    }
+  ],
+  "overallProgress": 0,
+  "resumeMatchScore": 75,
+  "strengths": [
+    "Experience with React, Node.js, and PostgreSQL",
+    "Experience with AI model integration (Gemini API, Hugging Face models)",
+    "Experience with Python and FastAPI for backend development",
+    "Experience with building AI-based applications"
+  ],
+  "weakAreas": [
+    "Limited experience with deploying AI models on AWS/GCP/Azure",
+    "Less experience with fine-tuning open-source AI models",
+    "Limited experience with MLOps and model lifecycle",
+    "Limited experience with image/audio generation models"
+  ],
+  "timeEstimate": "14 hours",
+  "interviewQuestions": [
+    {
+      "id": "q1",
+      "question": "Explain the Transformer architecture and its key components.",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Focus on self-attention mechanism",
+        "Mention embedding layers, attention layers, feed-forward networks"
+      ],
+      "sampleAnswer": "The Transformer architecture is a neural network architecture that relies entirely on attention mechanisms to draw global dependencies between input and output. It avoids the use of recurrent neural networks (RNNs). Key components include: Embedding layers (convert input tokens to vector representations), Self-attention layers (weigh the importance of different parts of the input sequence), Feed-forward networks (apply non-linear transformations), and Normalization layers (stabilize training). The self-attention mechanism allows the model to attend to different parts of the input sequence when processing each token."
+    },
+    {
+      "id": "q2",
+      "question": "Describe the process of fine-tuning a pre-trained LLM. What are the key considerations?",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Mention the importance of a task-specific dataset",
+        "Discuss hyperparameter tuning"
+      ],
+      "sampleAnswer": "Fine-tuning involves adapting a pre-trained LLM to a specific task by training it on a smaller, task-specific dataset. Key considerations include: Selecting a representative dataset, Choosing appropriate hyperparameters (learning rate, batch size), Monitoring performance on a validation set, and Preventing overfitting. Fine-tuning allows the LLM to learn the nuances of the task and improve its performance compared to zero-shot or few-shot learning. It involves updating the weights of the LLM using techniques like backpropagation and gradient descent, and requires careful selection of the fine-tuning dataset and hyperparameters to achieve optimal results. The quality of the data is extremely important."
+    },
+    {
+      "id": "q3",
+      "question": "Explain Retrieval-Augmented Generation (RAG) and its benefits.",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Mention information retrieval and LLM generation",
+        "Discuss improved accuracy and relevance"
+      ],
+      "sampleAnswer": "Retrieval-Augmented Generation (RAG) is a technique that combines information retrieval with LLM generation to improve the accuracy and relevance of generated outputs. It involves retrieving relevant documents or passages from a knowledge base and using them as context for the LLM. This allows the LLM to generate more informed and accurate responses, especially when dealing with complex or domain-specific questions. RAG can be implemented using vector databases, semantic search, and other information retrieval techniques. The biggest benefit is improved accuracy."
+    },
+    {
+      "id": "q4",
+      "question": "Describe your experience with LangChain. How have you used it to build AI applications?",
+      "difficulty": "Medium",
+      "category": "Behavioral",
+      "hints": [
+        "Give examples of projects where you used LangChain",
+        "Discuss the specific components you used and why"
+      ],
+      "sampleAnswer": "In my previous internship at Viswam.AI, I used LangChain to develop RAG (Retrieval-Augmented Generation) chatbots for generating accurate AI-powered summaries. I utilized LangChain's document loaders, text splitters, and vector stores to create an index of relevant documents. I then used LangChain's chains to combine the retrieval and generation steps, allowing the chatbot to generate summaries based on the retrieved context. I chose LangChain because it provided a modular framework for building complex AI applications and simplified the process of integrating LLMs with other tools and data sources."
+    }
+  ]
+}
+2025-11-23 08:16:38,974 - main - INFO - Module validation: Found 2 chapters with 4 total modules (required: 4-8)
+2025-11-23 08:16:38,974 - main - INFO - Successfully parsed and validated AI response with 2 chapters
+2025-11-23 08:16:38,974 - main - DEBUG - Response structure: {
+  "chapters": "list",
+  "overallProgress": "int",
+  "resumeMatchScore": "int",
+  "strengths": "list",
+  "weakAreas": "list",
+  "timeEstimate": "str",
+  "interviewQuestions": "list"
+}
+2025-11-23 08:16:38,975 - main - DEBUG - Raw Gemini response: ```json
+{
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Generative AI Fundamentals and LLMs",
+      "modules": [
+        {
+          "id": "module-1",
+          "title": "Introduction to Large Language Models (LLMs)",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module introduces the core concepts of Large Language Models (LLMs), their architecture, and how they are used in generative AI applications. It covers the different types of LLMs and their strengths and weaknesses.",
+            "keyConcepts": [
+              {
+                "title": "LLM Architecture",
+                "explanation": "Large Language Models (LLMs) are typically built upon the Transformer architecture, which utilizes self-attention mechanisms to weigh the importance of different parts of the input sequence. This architecture allows LLMs to capture long-range dependencies and contextual information effectively. Key components include embedding layers, attention layers, feed-forward networks, and normalization layers. The Transformer architecture enables parallel processing of input sequences, making it more efficient compared to recurrent neural networks (RNNs) for handling long sequences. Understanding the Transformer architecture is crucial for comprehending how LLMs process and generate text, and for optimizing their performance in various applications."
+              },
+              {
+                "title": "Tokenization",
+                "explanation": "Tokenization is the process of breaking down text into smaller units called tokens, which are then used as input to the LLM. These tokens can be words, subwords, or characters, depending on the tokenization method used. Common tokenization techniques include WordPiece, Byte-Pair Encoding (BPE), and SentencePiece. The choice of tokenization method can significantly impact the performance of the LLM, as it affects the vocabulary size and the ability to handle rare words. Effective tokenization ensures that the LLM can process text efficiently and accurately, capturing the nuances of language and generating coherent and contextually relevant outputs. It is a fundamental step in preparing text data for use with LLMs."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from transformers import pipeline\n\ngenerator = pipeline('text-generation', model='gpt2')\n\nresults = generator('The quick brown fox', max_length=30, num_return_sequences=5)\n\nprint(results)",
+                "explanation": "This code snippet uses the `transformers` library to generate text using the GPT-2 model. It initializes a `text-generation` pipeline, provides an initial prompt, and generates multiple sequences of text based on that prompt. The `max_length` parameter controls the length of the generated text, and `num_return_sequences` specifies the number of text sequences to generate. This example demonstrates how to use a pre-trained LLM for basic text generation tasks."
+              }
+            ],
+            "personalizedTips": [
+              "Focus on understanding the Transformer architecture and its key components.",
+              "Experiment with different tokenization techniques to see how they affect LLM performance."
+            ]
+          }
+        },
+        {
+          "id": "module-2",
+          "title": "Prompt Engineering and Fine-Tuning",
+          "completed": false,
+          "duration": "3 hours",
+          "difficulty": "Intermediate",
+          "content": {
+            "summary": "This module covers the art and science of prompt engineering, which involves crafting effective prompts to guide LLMs towards desired outputs. It also delves into fine-tuning techniques, allowing you to adapt pre-trained LLMs to specific tasks and datasets.",
+            "keyConcepts": [
+              {
+                "title": "Prompt Engineering Techniques",
+                "explanation": "Prompt engineering involves designing effective prompts to elicit desired responses from LLMs. Key techniques include using clear and specific instructions, providing context and examples, and utilizing few-shot learning. Different prompt formats, such as question-answering, instruction-following, and code generation, can be used depending on the task. Iterative prompt refinement is essential to optimize the performance of the LLM. Prompt engineering is crucial for controlling the behavior of LLMs and ensuring they generate accurate, relevant, and coherent outputs. Mastering prompt engineering techniques is essential for leveraging the full potential of LLMs in various applications."
+              },
+              {
+                "title": "Fine-Tuning LLMs",
+                "explanation": "Fine-tuning is the process of adapting a pre-trained LLM to a specific task or dataset by training it on a smaller, task-specific dataset. This allows the LLM to learn the nuances of the task and improve its performance compared to zero-shot or few-shot learning. Fine-tuning involves updating the weights of the LLM using techniques like backpropagation and gradient descent. Careful selection of the fine-tuning dataset and hyperparameters is crucial for achieving optimal results. Fine-tuning can significantly enhance the accuracy and relevance of LLM outputs for specific use cases, making it a powerful technique for customizing LLMs to meet specific needs."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments\n\nmodel_name = 'gpt2'\nmodel = AutoModelForCausalLM.from_pretrained(model_name)\ntokenizer = AutoTokenizer.from_pretrained(model_name)\n\ndef tokenize_function(examples):\n    return tokenizer(examples['text'], truncation=True, padding='max_length')\n\ntokenized_datasets = dataset.map(tokenize_function, batched=True)\n\ntraining_args = TrainingArguments(output_dir='training_output', evaluation_strategy='epoch')\n\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=tokenized_datasets['train'],\n    eval_dataset=tokenized_datasets['test'],\n    tokenizer=tokenizer\n)\n\ntrainer.train()",
+                "explanation": "This code snippet demonstrates how to fine-tune a GPT-2 model using the `transformers` library. It loads a pre-trained GPT-2 model and tokenizer, tokenizes a dataset, defines training arguments, and initializes a `Trainer` object. The `Trainer` handles the training loop, including forward and backward passes, gradient updates, and evaluation. The `training_args` specify the training parameters, such as the output directory and evaluation strategy. This example illustrates the basic steps involved in fine-tuning an LLM for a specific task."
+              }
+            ],
+            "personalizedTips": [
+              "Practice crafting different types of prompts for various tasks.",
+              "Experiment with different fine-tuning hyperparameters to optimize performance."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    },
+    {
+      "id": "chapter-2",
+      "title": "AI Application Development and Integration",
+      "modules": [
+        {
+          "id": "module-3",
+          "title": "Building AI Applications with LangChain",
+          "completed": false,
+          "duration": "4 hours",
+          "difficulty": "Advanced",
+          "content": {
+            "summary": "This module focuses on using LangChain to build complex AI applications, including chatbots, Q&A systems, and document summarization tools. It covers the key components of LangChain and how to use them effectively.",
+            "keyConcepts": [
+              {
+                "title": "LangChain Components",
+                "explanation": "LangChain provides a modular framework for building LLM-powered applications. Key components include models (LLMs and Chat Models), prompts (templates and examples), chains (sequences of calls), indexes (for data retrieval), and agents (for decision-making). These components can be combined and customized to create complex workflows. Understanding the purpose and functionality of each component is essential for building effective LangChain applications. LangChain simplifies the process of integrating LLMs with other tools and data sources, enabling developers to create powerful and versatile AI solutions. The library also offers a standard interface for many tools, such as vector databases."
+              },
+              {
+                "title": "Retrieval-Augmented Generation (RAG)",
+                "explanation": "Retrieval-Augmented Generation (RAG) is a technique that combines information retrieval with LLM generation to improve the accuracy and relevance of generated outputs. RAG involves retrieving relevant documents or passages from a knowledge base and using them as context for the LLM. This allows the LLM to generate more informed and accurate responses, especially when dealing with complex or domain-specific questions. RAG can be implemented using vector databases, semantic search, and other information retrieval techniques. RAG is a powerful approach for building AI applications that require access to external knowledge sources. The technique enables LLMs to provide more accurate and contextually relevant answers."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "from langchain.llms import OpenAI\nfrom langchain.chains import RetrievalQA\nfrom langchain.document_loaders import TextLoader\nfrom langchain.indexes import VectorstoreIndexCreator\n\nloader = TextLoader('state_of_the_union.txt')\ndocument = loader.load()\nindex = VectorstoreIndexCreator().from_documents(document)\n\nchain = RetrievalQA.from_chain_type(llm=OpenAI(), chain_type='stuff', retriever=index.vectorstore.as_retriever(), input_key='question')\n\nquery = 'What did the president say about Ketanji Brown Jackson?'\nprint(chain.run(query))",
+                "explanation": "This code snippet demonstrates how to use LangChain to build a Q&A system using Retrieval-Augmented Generation (RAG). It loads a document, creates a vector index, initializes a `RetrievalQA` chain, and runs a query against the chain. The `RetrievalQA` chain retrieves relevant passages from the document and uses them as context for the LLM to generate an answer. This example illustrates the basic steps involved in building a RAG-based Q&A system with LangChain."
+              }
+            ],
+            "personalizedTips": [
+              "Explore the different types of chains available in LangChain.",
+              "Experiment with different vector databases and embedding models to optimize RAG performance."
+            ]
+          }
+        },
+        {
+          "id": "module-4",
+          "title": "Vector Databases and Semantic Search",
+          "completed": false,
+          "duration": "4 hours",
+          "difficulty": "Advanced",
+          "content": {
+            "summary": "This module explores the use of vector databases for storing and querying embeddings, enabling efficient semantic search. It covers popular vector databases like Pinecone, FAISS, and Weaviate, and how to integrate them into AI applications.",
+            "keyConcepts": [
+              {
+                "title": "Vector Database Fundamentals",
+                "explanation": "Vector databases are specialized databases designed for storing and querying vector embeddings. Vector embeddings are numerical representations of data, such as text, images, or audio, that capture their semantic meaning. Vector databases use efficient indexing techniques to enable fast similarity search, allowing you to find the most relevant vectors based on a query vector. Key features of vector databases include scalability, low latency, and support for various distance metrics. Understanding the principles of vector databases is crucial for building AI applications that require semantic search and similarity matching. Vector databases are essential for RAG implementations."
+              },
+              {
+                "title": "Semantic Search Techniques",
+                "explanation": "Semantic search is a search technique that focuses on understanding the meaning and context of search queries, rather than simply matching keywords. Semantic search uses vector embeddings to represent the meaning of queries and documents, allowing it to find relevant results even if they don't contain the exact keywords. Techniques for semantic search include cosine similarity, dot product, and Euclidean distance. Semantic search can significantly improve the accuracy and relevance of search results compared to traditional keyword-based search. Semantic search is widely used in AI applications such as Q&A systems, recommendation engines, and information retrieval systems. The goal is to find documents that are semantically similar to the query."
+              }
+            ],
+            "codeExamples": [
+              {
+                "language": "Python",
+                "code": "import pinecone\n\npinecone.init(api_key='YOUR_API_KEY', environment='YOUR_ENVIRONMENT')\n\nindex_name = 'my-index'\n\nif index_name not in pinecone.list_indexes():\n    pinecone.create_index(index_name, dimension=1536, metric='cosine')\n\nindex = pinecone.Index(index_name)\n\nvectors = [([1.0] * 1536, {'genre': 'documentary'}), ([0.5] * 1536, {'genre': 'fiction'})]\n\nindex.upsert(vectors=vectors)\n\nquery_vector = [0.8] * 1536\n\nresults = index.query(vector=query_vector, top_k=2)\n\nprint(results)",
+                "explanation": "This code snippet demonstrates how to use the Pinecone vector database to store and query vector embeddings. It initializes the Pinecone client, creates an index, upserts vectors into the index, and performs a similarity search using a query vector. The `dimension` parameter specifies the dimensionality of the vectors, and the `metric` parameter specifies the distance metric to use for similarity search. This example illustrates the basic steps involved in using a vector database for semantic search."
+              }
+            ],
+            "personalizedTips": [
+              "Compare the performance of different vector databases for your specific use case.",
+              "Experiment with different distance metrics to optimize semantic search accuracy."
+            ]
+          }
+        }
+      ],
+      "completedModules": 0,
+      "totalModules": 2
+    }
+  ],
+  "overallProgress": 0,
+  "resumeMatchScore": 75,
+  "strengths": [
+    "Experience with React, Node.js, and PostgreSQL",
+    "Experience with AI model integration (Gemini API, Hugging Face models)",
+    "Experience with Python and FastAPI for backend development",
+    "Experience with building AI-based applications"
+  ],
+  "weakAreas": [
+    "Limited experience with deploying AI models on AWS/GCP/Azure",
+    "Less experience with fine-tuning open-source AI models",
+    "Limited experience with MLOps and model lifecycle",
+    "Limited experience with image/audio generation models"
+  ],
+  "timeEstimate": "14 hours",
+  "interviewQuestions": [
+    {
+      "id": "q1",
+      "question": "Explain the Transformer architecture and its key components.",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Focus on self-attention mechanism",
+        "Mention embedding layers, attention layers, feed-forward networks"
+      ],
+      "sampleAnswer": "The Transformer architecture is a neural network architecture that relies entirely on attention mechanisms to draw global dependencies between input and output. It avoids the use of recurrent neural networks (RNNs). Key components include: Embedding layers (convert input tokens to vector representations), Self-attention layers (weigh the importance of different parts of the input sequence), Feed-forward networks (apply non-linear transformations), and Normalization layers (stabilize training). The self-attention mechanism allows the model to attend to different parts of the input sequence when processing each token."
+    },
+    {
+      "id": "q2",
+      "question": "Describe the process of fine-tuning a pre-trained LLM. What are the key considerations?",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Mention the importance of a task-specific dataset",
+        "Discuss hyperparameter tuning"
+      ],
+      "sampleAnswer": "Fine-tuning involves adapting a pre-trained LLM to a specific task by training it on a smaller, task-specific dataset. Key considerations include: Selecting a representative dataset, Choosing appropriate hyperparameters (learning rate, batch size), Monitoring performance on a validation set, and Preventing overfitting. Fine-tuning allows the LLM to learn the nuances of the task and improve its performance compared to zero-shot or few-shot learning. It involves updating the weights of the LLM using techniques like backpropagation and gradient descent, and requires careful selection of the fine-tuning dataset and hyperparameters to achieve optimal results. The quality of the data is extremely important."
+    },
+    {
+      "id": "q3",
+      "question": "Explain Retrieval-Augmented Generation (RAG) and its benefits.",
+      "difficulty": "Medium",
+      "category": "Technical",
+      "hints": [
+        "Mention information retrieval and LLM generation",
+        "Discuss improved accuracy and relevance"
+      ],
+      "sampleAnswer": "Retrieval-Augmented Generation (RAG) is a technique that combines information retrieval with LLM generation to improve the accuracy and relevance of generated outputs. It involves retrieving relevant documents or passages from a knowledge base and using them as context for the LLM. This allows the LLM to generate more informed and accurate responses, especially when dealing with complex or domain-specific questions. RAG can be implemented using vector databases, semantic search, and other information retrieval techniques. The biggest benefit is improved accuracy."
+    },
+    {
+      "id": "q4",
+      "question": "Describe your experience with LangChain. How have you used it to build AI applications?",
+      "difficulty": "Medium",
+      "category": "Behavioral",
+      "hints": [
+        "Give examples of projects where you used LangChain",
+        "Discuss the specific components you used and why"
+      ],
+      "sampleAnswer": "In my previous internship at Viswam.AI, I used LangChain to develop RAG (Retrieval-Augmented Generation) chatbots for generating accurate AI-powered summaries. I utilized LangChain's document loaders, text splitters, and vector stores to create an index of relevant documents. I then used LangChain's chains to combine the retrieval and generation steps, allowing the chatbot to generate summaries based on the retrieved context. I chose LangChain because it provided a modular framework for building complex AI applications and simplified the process of integrating LLMs with other tools and data sources."
+    }
+  ]
+}
+```
+2025-11-23 08:16:38,978 - main - INFO - Successfully generated learning path
+2025-11-23 08:16:38,978 - main - INFO - Threshold scores to add: {'skillScore': 75.0, 'experienceScore': 80.0, 'responsibilityScore': 70.0, 'domainScore': 65.0, 'softSkillScore': 85.0, 'thresholdScore': 74.75}
+2025-11-23 08:16:38,979 - main - INFO - Final result thresholdScore: 74.75
+2025-11-23 08:16:38,979 - main - INFO - All threshold-related scores in result: thresholdScore=74.75, skillScore=75.0
+2025-11-23 08:16:38,979 - main - INFO - Successfully prepared response with all required fields
+2025-11-23 08:16:38,979 - main - INFO - Response includes thresholdScore: 74.75
+2025-11-23 08:16:38,979 - main - INFO - Response includes 2 chapters
+2025-11-23 08:16:38,979 - main - INFO - Response keys: ['chapters', 'overallProgress', 'resumeMatchScore', 'strengths', 'weakAreas', 'timeEstimate', 'interviewQuestions', 'thresholdScore', 'skillScore', 'experienceScore', 'responsibilityScore', 'domainScore', 'softSkillScore']
+2025-11-23 08:17:12,659 - main - INFO - Generating final exam questions...
+2025-11-23 08:17:21,788 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "exam_id": "exam-e6eaf50f",
+  "title": "Final Assessment Exam",
+  "total_questions": 10,
+  "total_points": 30,
+  "time_limit_minutes": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "According to Module 1, which architecture is commonly used as the foundation for Large Language Models (LLMs)?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Technical",
+      "options": [
+        "Option A: Recurrent Neural Network (RNN)",
+        "Option B: Convolutional Neural Network (CNN)",
+        "Option C: Transformer",
+        "Option D: Deep Belief Network (DBN)"
+      ],
+      "correct_answer": "Option C",
+      "points": 3,
+      "explanation": "Module 1 states that LLMs are typically built upon the Transformer architecture."
+    },
+    {
+      "id": "q2",
+      "question": "Referring to Module 1, what is the purpose of tokenization in the context of LLMs?",
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "category": "Technical",
+      "options": [
+        "Option A: To generate new text sequences",
+        "Option B: To break down text into smaller units for LLM input",
+        "Option C: To evaluate the performance of an LLM",
+        "Option D: To translate text between languages"
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 1 defines tokenization as the process of breaking down text into smaller units (tokens) used as input to the LLM."
+    },
+    {
+      "id": "q3",
+      "question": "In Module 2, what is a key technique used in prompt engineering to elicit desired responses from LLMs?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: Using ambiguous and open-ended questions",
+        "Option B: Providing clear and specific instructions",
+        "Option C: Removing all context from the prompt",
+        "Option D: Utilizing random text generation"
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 2 emphasizes that prompt engineering involves using clear and specific instructions to guide LLMs."
+    },
+    {
+      "id": "q4",
+      "question": "According to Module 2, what is the primary purpose of fine-tuning an LLM?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: To reduce the size of the model",
+        "Option B: To adapt a pre-trained LLM to a specific task or dataset",
+        "Option C: To train the model from scratch",
+        "Option D: To increase the model's inference speed"
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 2 defines fine-tuning as adapting a pre-trained LLM to a specific task or dataset."
+    },
+    {
+      "id": "q5",
+      "question": "Based on Module 3, which LangChain component is responsible for defining a sequence of calls to LLMs or other utilities?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: Models",
+        "Option B: Prompts",
+        "Option C: Chains",
+        "Option D: Indexes"
+      ],
+      "correct_answer": "Option C",
+      "points": 3,
+      "explanation": "Module 3 explains that Chains in LangChain are sequences of calls to LLMs and other utilities."
+    },
+    {
+      "id": "q6",
+      "question": "According to Module 3, what is Retrieval-Augmented Generation (RAG)?",
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "category": "Technical",
+      "options": [
+        "Option A: A method for generating random text",
+        "Option B: A technique that combines information retrieval with LLM generation",
+        "Option C: A process for compressing LLM models",
+        "Option D: A way to train LLMs on limited data"
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 3 defines RAG as a technique that combines information retrieval with LLM generation."
+    },
+    {
+      "id": "q7",
+      "question": "Referring to Module 4, what is the primary purpose of a vector database?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: Storing and querying relational data",
+        "Option B: Storing and querying vector embeddings",
+        "Option C: Storing and querying graph data",
+        "Option D: Storing and querying time-series data"
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 4 states that vector databases are designed for storing and querying vector embeddings."
+    },
+    {
+      "id": "q8",
+      "question": "According to Module 4, what does semantic search focus on?",
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "category": "Technical",
+      "options": [
+        "Option A: Matching keywords in search queries",
+        "Option B: Understanding the meaning and context of search queries",
+        "Option C: Counting the frequency of words in documents",
+        "Option D: Indexing web pages for search engines"
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "Module 4 explains that semantic search focuses on understanding the meaning and context of search queries."
+    },
+    {
+      "id": "q9",
+      "question": "Based on the 'Tips' section of Module 1, what should you experiment with to see how they affect LLM performance?",
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "category": "Conceptual",
+      "options": [
+        "Option A: Different programming languages",
+        "Option B: Different hardware configurations",
+        "Option C: Different tokenization techniques",
+        "Option D: Different operating systems"
+      ],
+      "correct_answer": "Option C",
+      "points": 3,
+      "explanation": "The Tips section of Module 1 suggests experimenting with different tokenization techniques."
+    },
+    {
+      "id": "q10",
+      "question": "According to the 'Tips' section of Module 2, what should you experiment with to optimize the performance of a fine-tuned LLM?",
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "category": "Conceptual",
+      "options": [
+        "Option A: Different pre-trained models",
+        "Option B: Different fine-tuning hyperparameters",
+        "Option C: Different text editors",
+        "Option D: Different cloud providers"
+      ],
+      "correct_answer": "Option B",
+      "points": 3,
+      "explanation": "The Tips section of Module 2 suggests experimenting with different fine-tuning hyperparameters."
+    }
+  ]
+}
+2025-11-23 08:17:21,790 - main - INFO - Generated exam with 10 questions
+2025-11-23 08:18:28,184 - main - INFO - Grading exam exam-e6eaf50f with 10 answers
+2025-11-23 08:18:33,212 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "exam_id": "exam-e6eaf50f",
+  "total_score": 0,
+  "max_score": 100,
+  "percentage": 0,
+  "grade": "F",
+  "results": [
+    {
+      "question_id": "q1",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q2",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q3",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q4",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q5",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q6",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q7",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q8",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q9",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q10",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    }
+  ],
+  "overall_feedback": "The exam was not attempted. Please ensure you answer all questions to the best of your ability in future attempts.",
+  "strengths": [],
+  "areas_for_improvement": [
+    "Answering all questions",
+    "Reviewing course material"
+  ]
+}
+2025-11-23 08:18:33,213 - main - INFO - Graded exam exam-e6eaf50f: 0%
+2025-11-23 08:18:33,215 - main - INFO - Grading exam exam-e6eaf50f with 10 answers
+2025-11-23 08:18:38,243 - main - DEBUG - Cleaned AI response for JSON parsing: {
+  "exam_id": "exam-e6eaf50f",
+  "total_score": 0,
+  "max_score": 100,
+  "percentage": 0,
+  "grade": "F",
+  "results": [
+    {
+      "question_id": "q1",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q2",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q3",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q4",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q5",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q6",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q7",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q8",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q9",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    },
+    {
+      "question_id": "q10",
+      "score": 0,
+      "max_points": 10,
+      "is_correct": false,
+      "feedback": "No answer provided. Please provide an answer to receive credit."
+    }
+  ],
+  "overall_feedback": "The exam was not completed. Please ensure you answer all questions to the best of your ability. Providing any answer is better than leaving it blank.",
+  "strengths": [],
+  "areas_for_improvement": [
+    "Answering all questions",
+    "Demonstrating knowledge of the subject matter"
+  ]
+}
+2025-11-23 08:18:38,245 - main - INFO - Graded exam exam-e6eaf50f: 0%

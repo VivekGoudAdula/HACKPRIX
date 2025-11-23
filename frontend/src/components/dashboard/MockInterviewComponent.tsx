@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Send, Mic, Video, Clock, CheckCircle, XCircle, Award, MessageSquare, Download } from 'lucide-react';
+import { Send, Mic, Video, CheckCircle, XCircle, Award, MessageSquare, Download, MicOff, VideoOff } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api';
 import { InterviewSession, InterviewMessage, InterviewScoring } from '../../types';
 import Lottie from 'lottie-react';
 // @ts-ignore - JSON import
-import animaBotAnimation from '../../assets/ai-avatar.json';
+import animaBotAnimation from '../../assets/anima-bot.json';
 
 interface MockInterviewComponentProps {
   onExit?: () => void;
@@ -21,6 +21,18 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
   const [isEnding, setIsEnding] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
+  
+  // Camera and microphone states
+  const [isCameraOn, setIsCameraOn] = useState(false);
+  const [isMicOn, setIsMicOn] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const recognitionRef = useRef<any>(null);
+  
+  // Speech synthesis state
+  const synthRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const jobDescription = learningPlan?.jobDescription || '';
 
@@ -29,6 +41,182 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [interviewSession?.messages]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      // Stop camera and microphone
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach(track => track.stop());
+        streamRef.current = null;
+      }
+      // Stop speech recognition
+      if (recognitionRef.current) {
+        recognitionRef.current.stop();
+        recognitionRef.current = null;
+      }
+      // Stop speech synthesis
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  // Speak AI response with proper error handling
+  const speakText = (text: string) => {
+    if (!('speechSynthesis' in window)) return;
+    
+    try {
+      // Cancel any ongoing speech to prevent AbortError
+      window.speechSynthesis.cancel();
+      
+      // Wait a bit before starting new speech
+      setTimeout(() => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        synthRef.current = utterance;
+        setIsSpeaking(true);
+        
+        utterance.onend = () => {
+          setIsSpeaking(false);
+          synthRef.current = null;
+        };
+        
+        utterance.onerror = (error) => {
+          console.error('Speech synthesis error:', error);
+          setIsSpeaking(false);
+          synthRef.current = null;
+        };
+        
+        utterance.rate = 0.9;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        
+        window.speechSynthesis.speak(utterance);
+      }, 100);
+    } catch (error) {
+      console.error('Error in speakText:', error);
+      setIsSpeaking(false);
+    }
+  };
+
+  // Start camera
+  const startCamera = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        video: true, 
+        audio: false 
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        videoRef.current.play().catch(err => {
+          console.error('Error playing video:', err);
+        });
+      }
+      setIsCameraOn(true);
+    } catch (error) {
+      console.error('Error accessing camera:', error);
+      alert('Could not access camera. Please check permissions.');
+    }
+  };
+
+  // Stop camera
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => {
+        if (track.kind === 'video') {
+          track.stop();
+        }
+      });
+      if (videoRef.current) {
+        videoRef.current.srcObject = null;
+      }
+      setIsCameraOn(false);
+    }
+  };
+
+  // Start microphone and speech recognition
+  const startMicrophone = () => {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      alert('Speech recognition is not supported in your browser. Please use Chrome or Edge.');
+      return;
+    }
+
+    const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).SpeechRecognition;
+    const recognition = new SpeechRecognition();
+    
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+
+    recognition.onstart = () => {
+      setIsListening(true);
+      setIsMicOn(true);
+    };
+
+    recognition.onresult = (event: any) => {
+      let interimTranscript = '';
+      let finalTranscript = '';
+
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalTranscript += transcript + ' ';
+        } else {
+          interimTranscript += transcript;
+        }
+      }
+
+      if (finalTranscript) {
+        setMessage(prev => prev + finalTranscript);
+      } else {
+        setMessage(prev => {
+          const base = prev.replace(interimTranscript, '');
+          return base + interimTranscript;
+        });
+      }
+    };
+
+    recognition.onerror = (event: any) => {
+      console.error('Speech recognition error:', event.error);
+      if (event.error === 'no-speech') {
+        // This is normal, just continue listening
+        return;
+      }
+      setIsListening(false);
+      setIsMicOn(false);
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+      // Restart if mic is still supposed to be on
+      if (isMicOn) {
+        try {
+          recognition.start();
+        } catch (e) {
+          console.error('Error restarting recognition:', e);
+        }
+      }
+    };
+
+    recognitionRef.current = recognition;
+    try {
+      recognition.start();
+    } catch (error) {
+      console.error('Error starting recognition:', error);
+      alert('Could not start speech recognition. Please check permissions.');
+    }
+  };
+
+  // Stop microphone
+  const stopMicrophone = () => {
+    if (recognitionRef.current) {
+      recognitionRef.current.stop();
+      recognitionRef.current = null;
+    }
+    setIsMicOn(false);
+    setIsListening(false);
+  };
 
   const startInterview = async () => {
     if (!jobDescription) {
@@ -43,6 +231,14 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
         learningPlan?.resumeText
       );
       setInterviewSession(session);
+      
+      // Speak the welcome message
+      if (session.messages && session.messages.length > 0) {
+        const welcomeMsg = session.messages.find((m: InterviewMessage) => m.role === 'interviewer');
+        if (welcomeMsg) {
+          speakText(welcomeMsg.content);
+        }
+      }
     } catch (error: any) {
       alert(`Failed to start interview: ${error.message}`);
     } finally {
@@ -56,6 +252,11 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
     const userMessage = message.trim();
     setMessage('');
     setIsLoading(true);
+
+    // Stop listening while processing
+    if (isListening) {
+      stopMicrophone();
+    }
 
     // Add user message to UI immediately
     const tempUserMsg: InterviewMessage = {
@@ -79,13 +280,23 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
       setInterviewSession(prev => {
         if (!prev) return null;
         // Replace temp message with actual, and add AI response
-        const messagesWithoutTemp = prev.messages.filter(m => !m.id.startsWith('temp'));
+        const messagesWithoutTemp = prev.messages.filter((m: InterviewMessage) => !m.id.startsWith('temp'));
         return {
           ...prev,
           messages: [...messagesWithoutTemp, tempUserMsg, response.message],
           current_question_index: response.current_question_index
         };
       });
+
+      // Speak the AI response
+      if (response.message && response.message.content) {
+        speakText(response.message.content);
+      }
+
+      // Restart microphone if it was on
+      if (isMicOn && !isListening) {
+        setTimeout(() => startMicrophone(), 500);
+      }
     } catch (error: any) {
       alert(`Failed to send message: ${error.message}`);
       // Remove temp message on error
@@ -93,7 +304,7 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
         if (!prev) return null;
         return {
           ...prev,
-          messages: prev.messages.filter(m => !m.id !== tempUserMsg.id)
+          messages: prev.messages.filter((m: InterviewMessage) => m.id !== tempUserMsg.id)
         };
       });
     } finally {
@@ -106,6 +317,13 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
 
     const confirmEnd = window.confirm('Are you sure you want to end the interview? You will receive your scoring and feedback.');
     if (!confirmEnd) return;
+
+    // Stop all media
+    stopCamera();
+    stopMicrophone();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
 
     setIsEnding(true);
     try {
@@ -173,6 +391,8 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
             <ul className="list-disc list-inside space-y-2 text-gray-700">
               <li>5-7 interview questions based on your job description</li>
               <li>Real-time conversation with AI interviewer</li>
+              <li>Camera and microphone support for realistic interview experience</li>
+              <li>Voice input and AI voice responses</li>
               <li>Comprehensive scoring and feedback</li>
               <li>Downloadable interview transcript</li>
             </ul>
@@ -334,12 +554,18 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
 
   return (
     <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 p-8">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center space-x-4">
             <div className="w-16 h-16">
-              <Lottie animationData={animaBotAnimation} loop={true} />
+              <Lottie 
+                animationData={animaBotAnimation} 
+                loop={true}
+                style={{ 
+                  animation: isSpeaking ? 'pulse 1s ease-in-out infinite' : 'none' 
+                }}
+              />
             </div>
             <div>
               <h2 className="text-2xl font-bold text-gray-800">AI Mock Interview</h2>
@@ -357,51 +583,108 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
           </button>
         </div>
 
-        {/* Chat Messages */}
-        <div 
-          ref={chatContainerRef}
-          className="bg-gray-50 rounded-xl p-6 mb-6 h-96 overflow-y-auto border border-gray-200"
-        >
-          <div className="space-y-4">
-            {interviewSession.messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex ${msg.role === 'candidate' ? 'justify-end' : 'justify-start'}`}
+        {/* Camera and Controls Row */}
+        <div className="grid md:grid-cols-3 gap-6 mb-6">
+          {/* Camera View */}
+          <div className="md:col-span-1">
+            <div className="bg-gray-900 rounded-xl overflow-hidden aspect-video relative">
+              {isCameraOn ? (
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  muted
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-gray-800">
+                  <VideoOff className="h-12 w-12 text-gray-600" />
+                </div>
+              )}
+            </div>
+            <div className="flex items-center justify-center space-x-4 mt-4">
+              <button
+                onClick={() => isCameraOn ? stopCamera() : startCamera()}
+                className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
+                  isCameraOn
+                    ? 'bg-red-600 text-white hover:bg-red-700'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
               >
-                <div
-                  className={`max-w-3xl rounded-lg p-4 ${
-                    msg.role === 'candidate'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white text-gray-800 border border-gray-200'
-                  }`}
-                >
-                  {msg.role === 'interviewer' && (
-                    <div className="flex items-center space-x-2 mb-2">
-                      <div className="w-6 h-6">
-                        <Lottie animationData={animaBotAnimation} loop={true} />
-                      </div>
-                      <span className="text-xs font-semibold text-gray-500">AI Interviewer</span>
-                    </div>
-                  )}
-                  <p className="whitespace-pre-wrap">{msg.content}</p>
-                  <p className={`text-xs mt-2 ${msg.role === 'candidate' ? 'text-blue-100' : 'text-gray-400'}`}>
-                    {new Date(msg.timestamp).toLocaleTimeString()}
-                  </p>
-                </div>
-              </div>
-            ))}
-            {isLoading && (
-              <div className="flex justify-start">
-                <div className="bg-white rounded-lg p-4 border border-gray-200">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-75" />
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-150" />
-                  </div>
-                </div>
+                {isCameraOn ? <VideoOff className="h-5 w-5" /> : <Video className="h-5 w-5" />}
+                <span>{isCameraOn ? 'Stop Camera' : 'Start Camera'}</span>
+              </button>
+              <button
+                onClick={() => isMicOn ? stopMicrophone() : startMicrophone()}
+                className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
+                  isMicOn
+                    ? 'bg-red-600 text-white hover:bg-red-700'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                {isMicOn ? (
+                  <MicOff className={`h-5 w-5 ${isListening ? 'animate-pulse' : ''}`} />
+                ) : (
+                  <Mic className="h-5 w-5" />
+                )}
+                <span>{isMicOn ? 'Stop Mic' : 'Start Mic'}</span>
+              </button>
+            </div>
+            {isListening && (
+              <div className="mt-2 text-center">
+                <span className="text-sm text-red-600 font-semibold animate-pulse">🎤 Listening...</span>
               </div>
             )}
-            <div ref={messagesEndRef} />
+          </div>
+
+          {/* Chat Messages */}
+          <div className="md:col-span-2">
+            <div 
+              ref={chatContainerRef}
+              className="bg-gray-50 rounded-xl p-6 h-96 overflow-y-auto border border-gray-200"
+            >
+              <div className="space-y-4">
+                {interviewSession.messages.map((msg) => (
+                  <div
+                    key={msg.id}
+                    className={`flex ${msg.role === 'candidate' ? 'justify-end' : 'justify-start'}`}
+                  >
+                    <div
+                      className={`max-w-3xl rounded-lg p-4 ${
+                        msg.role === 'candidate'
+                          ? 'bg-blue-600 text-white'
+                          : 'bg-white text-gray-800 border border-gray-200'
+                      }`}
+                    >
+                      {msg.role === 'interviewer' && (
+                        <div className="flex items-center space-x-2 mb-2">
+                          <div className="w-6 h-6">
+                            <Lottie animationData={animaBotAnimation} loop={true} />
+                          </div>
+                          <span className="text-xs font-semibold text-gray-500">AI Interviewer</span>
+                        </div>
+                      )}
+                      <p className="whitespace-pre-wrap">{msg.content}</p>
+                      <p className={`text-xs mt-2 ${msg.role === 'candidate' ? 'text-blue-100' : 'text-gray-400'}`}>
+                        {new Date(msg.timestamp).toLocaleTimeString()}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+                {isLoading && (
+                  <div className="flex justify-start">
+                    <div className="bg-white rounded-lg p-4 border border-gray-200">
+                      <div className="flex items-center space-x-2">
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-75" />
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-150" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -412,7 +695,7 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && sendMessage()}
-            placeholder="Type your answer..."
+            placeholder={isListening ? "Listening... (or type your answer)" : "Type your answer or use microphone..."}
             className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             disabled={isLoading}
           />
@@ -431,4 +714,3 @@ const MockInterviewComponent: React.FC<MockInterviewComponentProps> = ({ onExit 
 };
 
 export default MockInterviewComponent;
-

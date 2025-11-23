@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Clock, CheckCircle, XCircle, Award, AlertCircle, Maximize, Video, Eye, Shield, Send, Lock, Download, ExternalLink, Copy, MessageSquare } from 'lucide-react';
+import { Clock, CheckCircle, XCircle, Award, AlertCircle, Maximize, Video, Eye, Shield, Send, Lock, Download, ExternalLink, Copy, MessageSquare, Mic, MicOff, VideoOff } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api';
 import { Exam, ExamQuestion, ExamAnswer, ExamGrading, Certificate } from '../../types';
@@ -30,6 +30,21 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
   const visibilityChangeRef = useRef<number>(0);
   const fullscreenCheckInterval = useRef<NodeJS.Timeout | null>(null);
   const fullscreenWarningTimer = useRef<NodeJS.Timeout | null>(null);
+  
+  // Camera and microphone monitoring
+  const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
+  const [micStream, setMicStream] = useState<MediaStream | null>(null);
+  const [crowdDetected, setCrowdDetected] = useState(false);
+  const [noiseDetected, setNoiseDetected] = useState(false);
+  const [cameraWarning, setCameraWarning] = useState<string | null>(null);
+  const [micWarning, setMicWarning] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const faceDetectionInterval = useRef<NodeJS.Timeout | null>(null);
+  const audioMonitoringInterval = useRef<NodeJS.Timeout | null>(null);
+  const previousFrameRef = useRef<ImageData | null>(null);
 
   // Check if all modules are completed
   const allModulesCompleted = learningPlan?.chapters.every(chapter =>
@@ -349,6 +364,38 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
     }
   }, [exam, timeRemaining, results, examStarted]);
 
+  // Debug: Log showInterview state changes (must be before any early returns)
+  useEffect(() => {
+    if (showInterview) {
+      console.log('showInterview is true, should show MockInterviewComponent');
+    }
+  }, [showInterview]);
+
+  // Cleanup on unmount (using refs directly to avoid calling functions defined later)
+  useEffect(() => {
+    return () => {
+      // Cleanup on component unmount
+      if (faceDetectionInterval.current) {
+        clearInterval(faceDetectionInterval.current);
+      }
+      if (audioMonitoringInterval.current) {
+        clearInterval(audioMonitoringInterval.current);
+      }
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+      }
+      if (micStream) {
+        micStream.getTracks().forEach(track => track.stop());
+      }
+      if (audioContextRef.current) {
+        audioContextRef.current.close();
+      }
+      if (videoRef.current) {
+        videoRef.current.srcObject = null;
+      }
+    };
+  }, [cameraStream, micStream]);
+
   const handleGenerateExam = async () => {
     if (!learningPlan) return;
 
@@ -368,6 +415,293 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
     } finally {
       setIsGenerating(false);
     }
+  };
+
+  // Start camera and microphone monitoring
+  const startCameraMonitoring = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        video: { width: 640, height: 480 }, 
+        audio: false 
+      });
+      setCameraStream(stream);
+      setWebcamStatus('active');
+      
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        videoRef.current.play().catch(err => {
+          console.error('Error playing video:', err);
+        });
+      }
+      
+      // Start face detection
+      startFaceDetection();
+    } catch (error) {
+      console.error('Error accessing camera:', error);
+      setCameraWarning('Could not access camera. Please grant camera permissions.');
+      setWebcamStatus('inactive');
+    }
+  };
+
+  // Start microphone monitoring
+  const startMicrophoneMonitoring = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        video: false, 
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      });
+      setMicStream(stream);
+      
+      // Start audio analysis
+      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const analyser = audioContext.createAnalyser();
+      const microphone = audioContext.createMediaStreamSource(stream);
+      
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.8;
+      microphone.connect(analyser);
+      
+      audioContextRef.current = audioContext;
+      analyserRef.current = analyser;
+      
+      startAudioMonitoring();
+    } catch (error) {
+      console.error('Error accessing microphone:', error);
+      setMicWarning('Could not access microphone. Please grant microphone permissions.');
+    }
+  };
+
+  // Face detection for crowd detection
+  const startFaceDetection = () => {
+    if (!videoRef.current || !canvasRef.current) return;
+    
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    
+    canvas.width = video.videoWidth || 640;
+    canvas.height = video.videoHeight || 480;
+    
+    let frameCount = 0;
+    let faceCount = 0;
+    let violationCount = 0;
+    
+    faceDetectionInterval.current = setInterval(() => {
+      if (!video || video.readyState !== video.HAVE_ENOUGH_DATA) return;
+      
+      frameCount++;
+      
+      // Draw current frame to canvas
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const currentFrame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      
+      // Simple face detection using image analysis
+      // This is a simplified approach - in production, use a proper face detection library
+      const faceRegions = detectFaceRegions(currentFrame);
+      const currentFaceCount = faceRegions.length;
+      
+      // Compare with previous frame to detect movement/changes
+      if (previousFrameRef.current) {
+        const movement = detectMovement(previousFrameRef.current, currentFrame);
+        
+        // If significant movement detected and face count > 1, likely crowd
+        if (currentFaceCount > 1 || (movement > 0.3 && currentFaceCount >= 1)) {
+          violationCount++;
+          if (violationCount >= 3) {
+            setCrowdDetected(true);
+            setCameraWarning('Multiple people detected in camera! Exam cannot continue.');
+            handleSubmitExam();
+          }
+        } else {
+          violationCount = Math.max(0, violationCount - 1);
+        }
+      }
+      
+      // If consistently detecting more than 1 face, it's a crowd
+      if (currentFaceCount > 1) {
+        faceCount++;
+        if (faceCount >= 5) {
+          setCrowdDetected(true);
+          setCameraWarning('Multiple people detected in camera! Exam cannot continue.');
+          handleSubmitExam();
+        }
+      } else {
+        faceCount = Math.max(0, faceCount - 1);
+        setCrowdDetected(false);
+      }
+      
+      previousFrameRef.current = currentFrame;
+    }, 1000); // Check every second
+  };
+
+  // Simple face region detection (simplified - uses skin tone detection)
+  const detectFaceRegions = (imageData: ImageData): Array<{x: number, y: number, width: number, height: number}> => {
+    const regions: Array<{x: number, y: number, width: number, height: number}> = [];
+    const data = imageData.data;
+    const width = imageData.width;
+    const height = imageData.height;
+    
+    // Simple skin tone detection
+    const skinPixels: Array<{x: number, y: number}> = [];
+    
+    for (let y = 0; y < height; y += 10) {
+      for (let x = 0; x < width; x += 10) {
+        const idx = (y * width + x) * 4;
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+        
+        // Simple skin tone detection (RGB ranges for skin)
+        if (r > 95 && g > 40 && b > 20 && 
+            Math.max(r, g, b) - Math.min(r, g, b) > 15 &&
+            Math.abs(r - g) > 15 && r > g && r > b) {
+          skinPixels.push({ x, y });
+        }
+      }
+    }
+    
+    // Group nearby skin pixels into regions (simplified clustering)
+    if (skinPixels.length > 100) {
+      // Estimate face count based on pixel clusters
+      const clusterCount = Math.ceil(skinPixels.length / 500);
+      if (clusterCount > 1) {
+        // Multiple potential faces detected
+        for (let i = 0; i < Math.min(clusterCount, 3); i++) {
+          regions.push({
+            x: (i * width) / clusterCount,
+            y: height / 3,
+            width: width / clusterCount,
+            height: height / 2
+          });
+        }
+      } else {
+        regions.push({
+          x: width / 4,
+          y: height / 4,
+          width: width / 2,
+          height: height / 2
+        });
+      }
+    }
+    
+    return regions;
+  };
+
+  // Detect movement between frames
+  const detectMovement = (prevFrame: ImageData, currentFrame: ImageData): number => {
+    if (prevFrame.width !== currentFrame.width || prevFrame.height !== currentFrame.height) {
+      return 0;
+    }
+    
+    let diff = 0;
+    const prevData = prevFrame.data;
+    const currData = currentFrame.data;
+    
+    for (let i = 0; i < prevData.length; i += 4) {
+      const rDiff = Math.abs(prevData[i] - currData[i]);
+      const gDiff = Math.abs(prevData[i + 1] - currData[i + 1]);
+      const bDiff = Math.abs(prevData[i + 2] - currData[i + 2]);
+      diff += (rDiff + gDiff + bDiff) / 3;
+    }
+    
+    return diff / (prevData.length / 4) / 255; // Normalize to 0-1
+  };
+
+  // Audio monitoring for noise detection
+  const startAudioMonitoring = () => {
+    if (!analyserRef.current) return;
+    
+    const analyser = analyserRef.current;
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    
+    let noiseViolationCount = 0;
+    let silenceCount = 0;
+    
+    audioMonitoringInterval.current = setInterval(() => {
+      analyser.getByteFrequencyData(dataArray);
+      
+      // Calculate average volume
+      let sum = 0;
+      for (let i = 0; i < bufferLength; i++) {
+        sum += dataArray[i];
+      }
+      const average = sum / bufferLength;
+      
+      // Detect multiple frequency peaks (indicating multiple voices)
+      let peakCount = 0;
+      const threshold = 50;
+      for (let i = 0; i < bufferLength; i++) {
+        if (dataArray[i] > threshold) {
+          peakCount++;
+        }
+      }
+      
+      // If average volume is high and multiple peaks, likely multiple voices
+      if (average > 60 && peakCount > 5) {
+        noiseViolationCount++;
+        silenceCount = 0;
+        
+        if (noiseViolationCount >= 3) {
+          setNoiseDetected(true);
+          setMicWarning('Multiple voices or excessive noise detected! Exam cannot continue.');
+          handleSubmitExam();
+        }
+      } else if (average < 20) {
+        silenceCount++;
+        noiseViolationCount = Math.max(0, noiseViolationCount - 1);
+      } else {
+        noiseViolationCount = Math.max(0, noiseViolationCount - 1);
+      }
+    }, 1000); // Check every second
+  };
+
+  // Stop camera and microphone
+  const stopCameraMonitoring = () => {
+    if (faceDetectionInterval.current) {
+      clearInterval(faceDetectionInterval.current);
+      faceDetectionInterval.current = null;
+    }
+    
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(track => track.stop());
+      setCameraStream(null);
+    }
+    
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    
+    setWebcamStatus('inactive');
+    setCrowdDetected(false);
+    setCameraWarning(null);
+    previousFrameRef.current = null;
+  };
+
+  const stopMicrophoneMonitoring = () => {
+    if (audioMonitoringInterval.current) {
+      clearInterval(audioMonitoringInterval.current);
+      audioMonitoringInterval.current = null;
+    }
+    
+    if (micStream) {
+      micStream.getTracks().forEach(track => track.stop());
+      setMicStream(null);
+    }
+    
+    if (audioContextRef.current) {
+      audioContextRef.current.close();
+      audioContextRef.current = null;
+    }
+    
+    analyserRef.current = null;
+    setNoiseDetected(false);
+    setMicWarning(null);
   };
 
   const handleStartExam = async () => {
@@ -391,6 +725,10 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
         throw new Error('Fullscreen mode is required to start the exam. Please enable fullscreen and try again.');
       }
 
+      // Start camera and microphone monitoring
+      await startCameraMonitoring();
+      await startMicrophoneMonitoring();
+
       setExamStarted(true);
       setShowProctoringWarning(false);
       setFaceLivenessActive(true);
@@ -410,6 +748,10 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
 
   const handleSubmitExam = async () => {
     if (!exam || isSubmitting) return;
+
+    // Stop camera and microphone monitoring
+    stopCameraMonitoring();
+    stopMicrophoneMonitoring();
 
     // Exit fullscreen
     await exitFullscreen();
@@ -482,6 +824,40 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
         <p className="text-xl text-gray-600 font-medium">Generating your final exam from learning content...</p>
         <p className="text-sm text-gray-500 mt-2">Using AI to create questions based on your completed modules</p>
       </div>
+    );
+  }
+
+  // Show interview if requested (check this first before results)
+  if (showInterview) {
+    // Ensure learningPlan is available before showing interview
+    if (!learningPlan || !learningPlan.jobDescription) {
+      return (
+        <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 p-8 text-center">
+          <div className="mb-6">
+            <AlertCircle className="h-16 w-16 text-amber-600 mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-gray-800 mb-2">Learning Plan Not Found</h2>
+            <p className="text-gray-600 mb-4">
+              Please upload your resume and job description first to start the mock interview.
+            </p>
+            <button
+              onClick={() => {
+                console.log('Going back from interview');
+                setShowInterview(false);
+              }}
+              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Go Back
+            </button>
+          </div>
+        </div>
+      );
+    }
+    console.log('Rendering MockInterviewComponent');
+    return (
+      <MockInterviewComponent onExit={() => {
+        console.log('MockInterviewComponent onExit called');
+        setShowInterview(false);
+      }} />
     );
   }
 
@@ -613,7 +989,13 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
                 </div>
               </div>
               <button
-                onClick={() => setShowInterview(true)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  console.log('Start Mock Interview button clicked, current showInterview:', showInterview);
+                  setShowInterview(true);
+                  console.log('Set showInterview to true');
+                }}
                 className="px-8 py-3 bg-white text-indigo-600 font-bold rounded-xl hover:bg-indigo-50 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
               >
                 Start Mock Interview
@@ -709,13 +1091,6 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
     );
   }
 
-  // Show interview if requested
-  if (showInterview) {
-    return (
-      <MockInterviewComponent onExit={() => setShowInterview(false)} />
-    );
-  }
-
   // Pre-exam instructions screen
   if (!examStarted) {
     return (
@@ -751,6 +1126,10 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
             </h3>
             <ul className="list-disc list-inside space-y-2 text-red-700">
               <li><strong>Fullscreen mode is REQUIRED</strong> - Exam will not start without it</li>
+              <li><strong>Camera access is REQUIRED</strong> - Must be enabled and only you should be visible</li>
+              <li><strong>Microphone access is REQUIRED</strong> - Must be enabled and no background noise/voices allowed</li>
+              <li><strong>NO CROWD ALLOWED</strong> - If multiple people are detected in camera, exam will be auto-submitted</li>
+              <li><strong>NO NOISE ALLOWED</strong> - If multiple voices or excessive noise detected, exam will be auto-submitted</li>
               <li>Tab switching is monitored and will result in warnings</li>
               <li>Copy, Paste, and Cut are disabled</li>
               <li>Right-click is disabled</li>
@@ -860,6 +1239,65 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
       className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 p-8"
       style={{ minHeight: '100vh' }}
     >
+      {/* Camera and Microphone Monitoring */}
+      <div className="mb-6 grid md:grid-cols-2 gap-4">
+        {/* Camera Feed */}
+        <div className="bg-gray-900 rounded-xl overflow-hidden aspect-video relative">
+          {cameraStream ? (
+            <>
+              <video
+                ref={videoRef}
+                autoPlay
+                playsInline
+                muted
+                className="w-full h-full object-cover"
+              />
+              <canvas ref={canvasRef} className="hidden" />
+              {crowdDetected && (
+                <div className="absolute inset-0 bg-red-600/80 flex items-center justify-center">
+                  <div className="text-center text-white p-4">
+                    <AlertCircle className="h-12 w-12 mx-auto mb-2" />
+                    <p className="font-bold text-lg">Multiple People Detected!</p>
+                    <p className="text-sm">Exam will be submitted</p>
+                  </div>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="w-full h-full flex items-center justify-center bg-gray-800">
+              <VideoOff className="h-12 w-12 text-gray-600" />
+            </div>
+          )}
+        </div>
+
+        {/* Microphone Status */}
+        <div className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl p-4 border-2 border-gray-200">
+          <div className="flex items-center space-x-3 mb-3">
+            {micStream ? (
+              <Mic className="h-6 w-6 text-green-600" />
+            ) : (
+              <MicOff className="h-6 w-6 text-gray-400" />
+            )}
+            <span className="font-semibold text-gray-700">
+              Microphone: {micStream ? 'Active' : 'Inactive'}
+            </span>
+          </div>
+          {noiseDetected && (
+            <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-3 rounded">
+              <div className="flex items-center space-x-2">
+                <AlertCircle className="h-5 w-5" />
+                <p className="font-bold text-sm">Multiple voices or excessive noise detected!</p>
+              </div>
+            </div>
+          )}
+          {micWarning && (
+            <div className="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-3 rounded mt-2">
+              <p className="text-sm">{micWarning}</p>
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Proctoring Status Bar */}
       <div className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 border-2 border-blue-200">
         <div className="flex items-center justify-between">
@@ -867,13 +1305,25 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
             {/* Webcam/Face Liveness Indicator */}
             <div className="flex items-center space-x-2">
               <div className={`relative ${faceLivenessActive ? 'animate-pulse' : ''}`}>
-                <Video className={`h-5 w-5 ${faceLivenessActive ? 'text-green-600' : 'text-gray-400'}`} />
-                {faceLivenessActive && (
+                <Video className={`h-5 w-5 ${cameraStream && !crowdDetected ? 'text-green-600' : crowdDetected ? 'text-red-600' : 'text-gray-400'}`} />
+                {faceLivenessActive && !crowdDetected && (
                   <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-25"></div>
                 )}
               </div>
               <span className="text-sm font-medium text-gray-700">
-                {webcamStatus === 'simulated' ? 'Face Detection (Simulated)' : 'Webcam Active'}
+                {crowdDetected ? 'Crowd Detected!' : cameraStream ? 'Camera Active' : 'Camera Inactive'}
+              </span>
+            </div>
+
+            {/* Microphone Indicator */}
+            <div className="flex items-center space-x-2">
+              {micStream ? (
+                <Mic className={`h-5 w-5 ${noiseDetected ? 'text-red-600' : 'text-green-600'}`} />
+              ) : (
+                <MicOff className="h-5 w-5 text-gray-400" />
+              )}
+              <span className="text-sm font-medium text-gray-700">
+                {noiseDetected ? 'Noise Detected!' : micStream ? 'Mic Active' : 'Mic Inactive'}
               </span>
             </div>
 
@@ -898,6 +1348,26 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
           </div>
         </div>
       </div>
+
+      {/* Camera Warning */}
+      {cameraWarning && (
+        <div className="mb-6 bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded animate-pulse">
+          <div className="flex items-center space-x-2">
+            <AlertCircle className="h-5 w-5" />
+            <p className="font-bold">{cameraWarning}</p>
+          </div>
+        </div>
+      )}
+
+      {/* Microphone Warning */}
+      {micWarning && !noiseDetected && (
+        <div className="mb-6 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded">
+          <div className="flex items-center space-x-2">
+            <AlertCircle className="h-5 w-5" />
+            <p className="font-bold">{micWarning}</p>
+          </div>
+        </div>
+      )}
 
       {showProctoringWarning && (
         <div className="mb-6 bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded animate-pulse">

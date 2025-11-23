@@ -1503,8 +1503,9 @@ MODULE {idx}: {content.get('title', '')}
         2. Questions should test understanding of the key concepts, code examples, and summaries from the modules
         3. Use the specific terminology and concepts mentioned in the learning modules
         4. Reference the code examples and explanations from the modules where applicable
+        5. ALL questions MUST be MULTIPLE CHOICE QUESTIONS (MCQs) ONLY - no coding, essay, or short answer questions
         
-        Create a comprehensive exam with:
+        Create a comprehensive exam with ONLY Multiple Choice Questions:
         - 50% technical questions based on key concepts from the modules
         - 30% practical application questions using code examples and scenarios from the modules
         - 20% conceptual questions testing understanding of module summaries and tips
@@ -1512,19 +1513,19 @@ MODULE {idx}: {content.get('title', '')}
         For each question, provide:
         - id: unique identifier
         - question: the question text
-        - type: "multiple_choice", "coding", "essay", or "short_answer"
+        - type: MUST be "multiple_choice" (ALL questions must be MCQs)
         - difficulty: "easy", "medium", or "hard"
         - category: technical category
-        - options: array of options (for multiple_choice)
-        - correct_answer: the correct answer or key points
+        - options: array of exactly 4 options (A, B, C, D)
+        - correct_answer: the correct option (e.g., "Option A", "Option B", etc.)
         - points: points for this question (1-5)
-        - explanation: brief explanation of the answer
+        - explanation: brief explanation of why the correct answer is correct
         
         Return a JSON object with this structure:
         {{
             "exam_id": "exam-{uuid.uuid4().hex[:8]}",
             "title": "Final Assessment Exam",
-            "total_questions": 12,
+            "total_questions": 10,
             "total_points": 50,
             "time_limit_minutes": 60,
             "questions": [
@@ -1544,7 +1545,9 @@ MODULE {idx}: {content.get('title', '')}
         
         IMPORTANT:
         - Return STRICTLY valid JSON (no markdown, no code blocks, no comments)
-        - Include 10-15 questions total
+        - Include EXACTLY 10 Multiple Choice Questions total (not more, not less)
+        - ALL questions MUST be type "multiple_choice" - NO other question types allowed
+        - Each question MUST have exactly 4 options
         - ALL questions MUST be based on the learning modules content provided above
         - Do NOT create generic questions - every question must relate to specific concepts, code, or topics from the modules
         - Reference specific module titles, concepts, or code examples in questions where appropriate
@@ -1891,7 +1894,7 @@ Return your response as a STRICTLY VALID JSON array with this EXACT structure (n
 
 Generate 5-7 questions total."""
 
-        model = genai.GenerativeModel('gemini-pro')
+        model = genai.GenerativeModel('gemini-2.0-flash')
         response = model.generate_content(prompt, generation_config={
             "max_output_tokens": 2000,
             "temperature": 0.7,
@@ -1983,29 +1986,46 @@ async def send_interview_message(
         ])
         
         # Generate AI interviewer response
-        prompt = f"""You are a professional technical interviewer conducting a mock interview. 
+        resume_context = session.get("resume_text", "")[:1500] if session.get("resume_text") else ""
+        
+        prompt = f"""You are a professional technical interviewer conducting a mock interview. Your role is to assess the candidate's technical knowledge, problem-solving skills, and communication abilities.
 
 JOB DESCRIPTION:
 {session["job_description"][:2000]}
 
+RESUME CONTEXT (for reference):
+{resume_context}
+
 CURRENT QUESTION:
 {current_question["question"] if current_question else "General conversation"}
+Question Category: {current_question.get("category", "General") if current_question else "General"}
+Difficulty: {current_question.get("difficulty", "medium") if current_question else "medium"}
 
 CONVERSATION HISTORY:
 {conversation_history}
 
-Based on the candidate's response, you should:
-1. Acknowledge their answer briefly
-2. Ask a follow-up question if needed OR move to the next question
-3. Be professional, encouraging, but also probing when needed
-4. If this is the last question, wrap up the interview naturally
+INSTRUCTIONS:
+1. Analyze the candidate's response carefully - check for technical accuracy, depth of understanding, and clarity
+2. If the answer is good but could be deeper, ask a follow-up question to probe further
+3. If the answer is incomplete or incorrect, gently guide them or ask a clarifying question
+4. If the answer is excellent, acknowledge it and either ask a deeper follow-up OR move to the next question
+5. Be conversational, professional, and encouraging - this is a learning experience
+6. After 2-3 exchanges on a question, naturally move to the next question
+7. If this is the last question and the candidate has answered well, wrap up the interview professionally
 
-Your response should be concise (2-3 sentences max). Return ONLY your response text, no JSON, no markdown."""
+Your response should be:
+- Natural and conversational (like a real interviewer)
+- 2-4 sentences long
+- Either a follow-up question, acknowledgment with next question, or wrap-up
+- Professional but friendly
 
-        model = genai.GenerativeModel('gemini-pro')
+Return ONLY your response text, no JSON, no markdown, no quotes."""
+
+        # Use the newer Gemini model
+        model = genai.GenerativeModel('gemini-2.0-flash')
         response = model.generate_content(prompt, generation_config={
-            "max_output_tokens": 300,
-            "temperature": 0.8,
+            "max_output_tokens": 400,
+            "temperature": 0.7,
         })
         
         ai_response = response.text.strip()
@@ -2023,18 +2043,34 @@ Your response should be concise (2-3 sentences max). Return ONLY your response t
         session["messages"].append(ai_msg)
         
         # Move to next question if appropriate
-        if should_move_next and current_q_idx < len(questions) - 1:
-            # Check if AI response suggests moving on (simple heuristic)
-            if "next question" in ai_response.lower() or "let's move" in ai_response.lower() or current_q_idx < len(questions) - 1:
-                session["current_question_index"] += 1
-                next_question = questions[session["current_question_index"]]
-                next_q_msg = {
-                    "id": str(uuid.uuid4()),
-                    "role": "interviewer",
-                    "content": next_question["question"],
-                    "timestamp": datetime.utcnow().isoformat()
-                }
-                session["messages"].append(next_q_msg)
+        # Count how many times we've discussed the current question
+        current_question_exchanges = sum(
+            1 for msg in session["messages"][-10:] 
+            if msg.get("role") == "candidate" and any(
+                q["id"] == current_question["id"] for q in questions[:current_q_idx+1]
+            )
+        )
+        
+        # Move to next question if:
+        # 1. AI explicitly suggests it, OR
+        # 2. We've had 2-3 exchanges on this question, OR
+        # 3. AI response indicates satisfaction with the answer
+        move_keywords = ["next question", "let's move", "let's move on", "moving on", "next topic", "great answer", "excellent"]
+        should_advance = (
+            any(keyword in ai_response.lower() for keyword in move_keywords) or
+            current_question_exchanges >= 2
+        )
+        
+        if should_move_next and should_advance and current_q_idx < len(questions) - 1:
+            session["current_question_index"] += 1
+            next_question = questions[session["current_question_index"]]
+            next_q_msg = {
+                "id": str(uuid.uuid4()),
+                "role": "interviewer",
+                "content": next_question["question"],
+                "timestamp": datetime.utcnow().isoformat()
+            }
+            session["messages"].append(next_q_msg)
         
         logger.info(f"Interview message sent: {interview_id}")
         return {
@@ -2110,7 +2146,7 @@ Return your response as a STRICTLY VALID JSON object with this EXACT structure (
   "areas_for_improvement": ["Area 1", "Area 2", "Area 3"]
 }}"""
 
-        model = genai.GenerativeModel('gemini-pro')
+        model = genai.GenerativeModel('gemini-2.0-flash')
         response = model.generate_content(prompt, generation_config={
             "max_output_tokens": 1500,
             "temperature": 0.7,
