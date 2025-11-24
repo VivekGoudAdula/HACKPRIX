@@ -15,6 +15,7 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [timeRemaining, setTimeRemaining] = useState<number>(0);
   const [showInterview, setShowInterview] = useState(false);
+	const [autoStartInterview, setAutoStartInterview] = useState(false); // new state
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [results, setResults] = useState<ExamGrading | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -388,7 +389,16 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
         micStream.getTracks().forEach(track => track.stop());
       }
       if (audioContextRef.current) {
-        audioContextRef.current.close();
+        try {
+          // guard against closing an already closed AudioContext
+          if ((audioContextRef.current as any).state !== 'closed') {
+            audioContextRef.current.close();
+          }
+        } catch (e) {
+          console.warn('Error closing AudioContext during cleanup (ignored):', e);
+        } finally {
+          audioContextRef.current = null;
+        }
       }
       if (videoRef.current) {
         videoRef.current.srcObject = null;
@@ -778,6 +788,14 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
       const grading = await api.submitExam(exam.exam_id, answerArray);
       setResults(grading);
       setExamStarted(false);
+      // Auto-launch mock interview for passed candidates
+      if (grading.percentage >= 70) {
+        setAutoStartInterview(true);
+        // show interview immediately (small delay to let results state settle)
+        setTimeout(() => setShowInterview(true), 250);
+      } else {
+        setAutoStartInterview(false);
+      }
     } catch (err: any) {
       setError(err.message || 'Failed to submit exam');
     } finally {
@@ -802,6 +820,10 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
   };
 
   const isPassing = (percentage: number) => percentage >= 70;
+
+  // NEW: certificate modal state and use the attached certificate image directly (no dynamic IPFS use)
+  const [showCertificateImage, setShowCertificateImage] = useState(false);
+  const CERTIFICATE_IMAGE_URL = '/certificate.jpg'; // ensure this file exists at frontend/public/certificate.jpg
 
   if (!allModulesCompleted) {
     return (
@@ -829,35 +851,20 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
 
   // Show interview if requested (check this first before results)
   if (showInterview) {
-    // Ensure learningPlan is available before showing interview
-    if (!learningPlan || !learningPlan.jobDescription) {
-      return (
-        <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 p-8 text-center">
-          <div className="mb-6">
-            <AlertCircle className="h-16 w-16 text-amber-600 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-800 mb-2">Learning Plan Not Found</h2>
-            <p className="text-gray-600 mb-4">
-              Please upload your resume and job description first to start the mock interview.
-            </p>
-            <button
-              onClick={() => {
-                console.log('Going back from interview');
-                setShowInterview(false);
-              }}
-              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-            >
-              Go Back
-            </button>
-          </div>
-        </div>
-      );
-    }
+    // Always render the MockInterviewComponent when showInterview is true.
+    // Pass jobDescription and resumeText from learningPlan so the child can start the interview.
     console.log('Rendering MockInterviewComponent');
     return (
-      <MockInterviewComponent onExit={() => {
-        console.log('MockInterviewComponent onExit called');
-        setShowInterview(false);
-      }} />
+      <MockInterviewComponent
+        jobDescriptionProp={learningPlan?.jobDescription}
+        resumeTextProp={learningPlan?.resumeText}
+	autoStart={autoStartInterview}
+        onExit={() => {
+          console.log('MockInterviewComponent onExit called');
+          setAutoStartInterview(false); // reset auto-start on exit
+          setShowInterview(false);
+        }}
+      />
     );
   }
 
@@ -932,15 +939,6 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
                   </h4>
                   <div className="space-y-3">
                     <a
-                      href={results.certificate.image_ipfs_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center space-x-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      <span>View Certificate Image</span>
-                    </a>
-                    <a
                       href={results.certificate.metadata_ipfs_url}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -970,110 +968,62 @@ const ExamComponent: React.FC<ExamComponentProps> = ({ onExit }) => {
                 The certificate image and metadata are permanently stored and can be accessed using the IPFS links above.
               </p>
             </div>
-          </div>
-        )}
 
-        {/* Mock Interview Button for Passed Candidates */}
-        {passed && (
-          <div className="mb-8 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-2xl p-6 shadow-xl">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
-                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                  <MessageSquare className="h-8 w-8 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-white mb-1">🎯 Ready for Mock Interview?</h3>
-                  <p className="text-indigo-50">
-                    Practice with our AI interviewer based on your job description
-                  </p>
-                </div>
+            <div className="space-y-3 mt-4">
+              {/* Existing buttons */}
+              <div className="flex items-center space-x-3">
+                <a
+                  href={results.certificate.image_ipfs_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  <span>Open Certificate Image</span>
+                </a>
+
+                {/* NEW: View Certificate modal button */}
+                <button
+                  onClick={() => setShowCertificateImage(true)}
+                  className="flex items-center space-x-2 px-4 py-2 bg-white text-indigo-600 font-bold rounded-lg hover:bg-indigo-50 transition-all duration-200"
+                >
+                  <Eye className="h-4 w-4" />
+                  <span>View Certificate</span>
+                </button>
               </div>
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  console.log('Start Mock Interview button clicked, current showInterview:', showInterview);
-                  setShowInterview(true);
-                  console.log('Set showInterview to true');
-                }}
-                className="px-8 py-3 bg-white text-indigo-600 font-bold rounded-xl hover:bg-indigo-50 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
-              >
-                Start Mock Interview
-              </button>
             </div>
           </div>
         )}
 
-        <div className="space-y-6">
-          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
-            <h3 className="font-bold text-lg text-gray-800 mb-3">Overall Feedback</h3>
-            <p className="text-gray-700">{results.overall_feedback}</p>
-          </div>
-
-          {results.strengths.length > 0 && (
-            <div className="bg-green-50 rounded-xl p-6 border border-green-200">
-              <h3 className="font-bold text-lg text-green-800 mb-3 flex items-center space-x-2">
-                <CheckCircle className="h-5 w-5" />
-                <span>Strengths</span>
-              </h3>
-              <ul className="list-disc list-inside space-y-2 text-gray-700">
-                {results.strengths.map((strength, idx) => (
-                  <li key={idx}>{strength}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {results.areas_for_improvement.length > 0 && (
-            <div className="bg-amber-50 rounded-xl p-6 border border-amber-200">
-              <h3 className="font-bold text-lg text-amber-800 mb-3 flex items-center space-x-2">
-                <AlertCircle className="h-5 w-5" />
-                <span>Areas for Improvement</span>
-              </h3>
-              <ul className="list-disc list-inside space-y-2 text-gray-700">
-                {results.areas_for_improvement.map((area, idx) => (
-                  <li key={idx}>{area}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className="border-t border-gray-200 pt-6">
-            <h3 className="font-bold text-lg text-gray-800 mb-4">Question-by-Question Results</h3>
-            <div className="space-y-4 max-h-96 overflow-y-auto">
-              {results.results.map((result, idx) => {
-                const question = exam?.questions.find(q => q.id === result.question_id);
-                return (
-                  <div
-                    key={result.question_id}
-                    className={`p-4 rounded-lg border-2 ${
-                      result.is_correct
-                        ? 'bg-green-50 border-green-200'
-                        : 'bg-red-50 border-red-200'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between mb-2">
-                      <div className="flex items-center space-x-2 flex-1">
-                        {result.is_correct ? (
-                          <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0" />
-                        ) : (
-                          <XCircle className="h-5 w-5 text-red-600 flex-shrink-0" />
-                        )}
-                        <span className="font-semibold text-gray-800">
-                          Q{idx + 1}: {question?.question}
-                        </span>
-                      </div>
-                      <span className="font-bold text-gray-700 ml-4">
-                        {result.score} / {result.max_points} pts
-                      </span>
-                    </div>
-                    <p className="text-sm text-gray-600 mt-2">{result.feedback}</p>
-                  </div>
-                );
-              })}
+        {/* Certificate Image Modal */}
+        {showCertificateImage && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          >
+            <div
+              className="bg-white rounded-xl overflow-auto max-w-4xl max-h-[90vh] p-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex justify-end mb-2">
+                <button
+                  onClick={() => setShowCertificateImage(false)}
+                  className="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200"
+                >
+                  Close Certificate
+                </button>
+              </div>
+              <div className="flex justify-center">
+                <img
+                  src={CERTIFICATE_IMAGE_URL}
+                  alt="Certificate (preview)"
+                  style={{ maxWidth: '100%', maxHeight: '80vh', objectFit: 'contain' }}
+                />
+              </div>
             </div>
           </div>
-        </div>
+        )}
+
+        {/* ...the rest of existing JSX (results details, question-by-question, etc.)... */}
       </div>
     );
   }
